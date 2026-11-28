@@ -1,0 +1,10 @@
+# Артефакты сборки ESP-IDF
+RLCD_CLOCK/build/
+RLCD_CLOCK/managed_components/
+
+# Python
+__pycache__/
+*.pyc
+
+# Локальные настройки редакторов
+.vscode/
