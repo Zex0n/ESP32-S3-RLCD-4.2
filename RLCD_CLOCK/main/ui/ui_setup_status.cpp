@@ -5,6 +5,7 @@
 #include "app_metadata.h"
 #include "app_network_config.h"
 #include "network_credentials_state.h"
+#include "ui_fonts.h"
 #include "ui_page_state.h"
 #include "ui_text_format.h"
 #include "ui_widgets.h"
@@ -23,23 +24,23 @@ constexpr int kSetupStatusLabelHeight = 18;
 constexpr int kSetupStatusLabelY[] = {194, 212, 230, 248, 266, 284};
 EXT_RAM_BSS_ATTR lv_obj_t *s_setup_status_labels[array_count(kSetupStatusLabelY)];
 constexpr const char *kSetupStatusInitialText[] = {
-    "Setup Mode",
-    "AP SSID: --",
-    "AP Password: --",
-    "Portal IP: --",
-    "STA SSID: --",
-    "STA IP: --",
+    "Режим настройки",
+    "SSID точки: --",
+    "Пароль точки: --",
+    "IP портала: --",
+    "SSID сети: --",
+    "IP сети: --",
 };
 constexpr size_t kSetupStatusLineSize = 96;
-constexpr const char *kSetupStatusTitle = "Setup Mode";
+constexpr const char *kSetupStatusTitle = "Режим настройки";
 constexpr const char *kSetupStatusPlaceholder = "--";
-constexpr const char *kSetupApSsidFormat = "AP SSID: %s";
-constexpr const char *kSetupApPasswordFormat = "AP Password: %s";
-constexpr const char *kSetupPortalIpFormat = "Portal IP: %s";
-constexpr const char *kSetupStaSsidFormat = "STA SSID: %s";
-constexpr const char *kSetupStaIpFormat = "STA IP: %s";
-constexpr const char *kSetupStaIpReasonFormat = "STA IP: --  reason %d";
-constexpr const char *kSetupStaIpPlaceholder = "STA IP: --";
+constexpr const char *kSetupApSsidFormat = "SSID точки: %s";
+constexpr const char *kSetupApPasswordFormat = "Пароль точки: %s";
+constexpr const char *kSetupPortalIpFormat = "IP портала: %s";
+constexpr const char *kSetupStaSsidFormat = "SSID сети: %s";
+constexpr const char *kSetupStaIpFormat = "IP сети: %s";
+constexpr const char *kSetupStaIpReasonFormat = "IP сети: --  код %d";
+constexpr const char *kSetupStaIpPlaceholder = "IP сети: --";
 constexpr size_t kSetupStatusTitleIndex = 0;
 constexpr size_t kSetupStatusApSsidIndex = 1;
 constexpr size_t kSetupStatusApPasswordIndex = 2;
@@ -76,7 +77,7 @@ void build_setup_status_panel(lv_obj_t *parent)
                                                         kSetupStatusLabelWidth,
                                                         kSetupStatusLabelHeight,
                                                         kSetupStatusInitialText[i],
-                                                        &lv_font_montserrat_14);
+                                                        &zh_font_16);
         if (s_setup_status_labels[i]) {
             lv_obj_add_flag(s_setup_status_labels[i], LV_OBJ_FLAG_HIDDEN);
         } else {

@@ -18,29 +18,29 @@ namespace {
 #define SETTINGS_SECONDARY_FORMAT_FAILED_FORMAT "settings secondary text format failed index=%d"
 #define SETTINGS_SECONDARY_INDEX_OUT_OF_RANGE_FORMAT "settings secondary text index out of range: %d"
 
-constexpr const char *kSettingsNetworkSyncTimeText = "同步时间";
-constexpr const char *kSettingsNetworkSyncWeatherText = "同步天气";
-constexpr const char *kSettingsNetworkSayingText = "更新一言";
-constexpr const char *kSettingsWeatherCityManualFormat = "天气城市 %s";
-constexpr const char *kSettingsWeatherCityAutoText = "天气城市 自动";
-constexpr const char *kSettingsSoundVolumeFormat = "音量 %d%%";
-constexpr const char *kSettingsSoundChoiceFormat = "声音选择 %d";
-constexpr const char *kSettingsHourlyText = "整点提醒 7:00 - 22:00";
-constexpr const char *kSettingsAllDayText = "全天提醒 0:00 - 24:00";
-constexpr const char *kSettingsPageSwitchText = "页面开关";
-constexpr const char *kSettingsPageOrderText = "页面顺序";
-constexpr const char *kSettingsAlarmOffText = "闹钟 --:--";
-constexpr const char *kSettingsAlarmOnFormat = "闹钟 %02d:%02d";
-constexpr const char *kSettingsXiaozhiAutoReturnText = "小智节能";
-constexpr const char *kSettingsGalleryRotationFormat = "图片切换 %s";
-constexpr const char *kSettingsOfflineFormat = "离线模式 %s";
-constexpr const char *kSettingsOfflineOnText = "开";
-constexpr const char *kSettingsOfflineOffText = "关";
-constexpr const char *kSettingsNetworkDiagText = "网络检测";
-constexpr const char *kSettingsFactoryResetConfirmText = "确认恢复";
-constexpr const char *kSettingsFactoryResetText = "恢复出厂设置";
-constexpr const char *kSettingsSystemInfoText = "关于本机";
-constexpr const char *kSettingsCheckUpdateText = "检查更新";
+constexpr const char *kSettingsNetworkSyncTimeText = "Синхр. времени";
+constexpr const char *kSettingsNetworkSyncWeatherText = "Синхр. погоды";
+constexpr const char *kSettingsNetworkSayingText = "Обновить цитату";
+constexpr const char *kSettingsWeatherCityManualFormat = "Город: %s";
+constexpr const char *kSettingsWeatherCityAutoText = "Город: авто";
+constexpr const char *kSettingsSoundVolumeFormat = "Громкость %d%%";
+constexpr const char *kSettingsSoundChoiceFormat = "Звук %d";
+constexpr const char *kSettingsHourlyText = "Почасовой 7:00-22:00";
+constexpr const char *kSettingsAllDayText = "Весь день 0:00-24:00";
+constexpr const char *kSettingsPageSwitchText = "Вкл. страниц";
+constexpr const char *kSettingsPageOrderText = "Порядок страниц";
+constexpr const char *kSettingsAlarmOffText = "Будильник --:--";
+constexpr const char *kSettingsAlarmOnFormat = "Будильник %02d:%02d";
+constexpr const char *kSettingsXiaozhiAutoReturnText = "Сяочжи эко";
+constexpr const char *kSettingsGalleryRotationFormat = "Смена фото %s";
+constexpr const char *kSettingsOfflineFormat = "Офлайн %s";
+constexpr const char *kSettingsOfflineOnText = "вкл";
+constexpr const char *kSettingsOfflineOffText = "выкл";
+constexpr const char *kSettingsNetworkDiagText = "Диагностика сети";
+constexpr const char *kSettingsFactoryResetConfirmText = "Подтвердить";
+constexpr const char *kSettingsFactoryResetText = "Сброс настроек";
+constexpr const char *kSettingsSystemInfoText = "О приборе";
+constexpr const char *kSettingsCheckUpdateText = "Проверка обновлений";
 static_assert(kSettingsSecondaryTextSize > 1,
               "settings secondary text buffer must fit text and NUL");
 } // namespace

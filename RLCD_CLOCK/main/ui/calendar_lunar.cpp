@@ -48,22 +48,22 @@ constexpr bool lunar_year_table_contiguous()
 
 static const char *const kLunarDayNames[] = {
     "",
-    "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
-    "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
-    "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十",
+    "Л1", "Л2", "Л3", "Л4", "Л5", "Л6", "Л7", "Л8", "Л9", "Л10",
+    "Л11", "Л12", "Л13", "Л14", "Л15", "Л16", "Л17", "Л18", "Л19", "Л20",
+    "Л21", "Л22", "Л23", "Л24", "Л25", "Л26", "Л27", "Л28", "Л29", "Л30",
 };
 
 static const char *const kLunarMonthNames[] = {
     "",
-    "正月", "二月", "三月", "四月", "五月", "六月",
-    "七月", "八月", "九月", "十月", "冬月", "腊月",
+    "М1", "М2", "М3", "М4", "М5", "М6",
+    "М7", "М8", "М9", "М10", "М11", "М12",
 };
 
 static const char *const kSolarTermNames[] = {
-    "小寒", "大寒", "立春", "雨水", "惊蛰", "春分",
-    "清明", "谷雨", "立夏", "小满", "芒种", "夏至",
-    "小暑", "大暑", "立秋", "处暑", "白露", "秋分",
-    "寒露", "霜降", "立冬", "小雪", "大雪", "冬至",
+    "Сяохань", "Дахань", "Личунь", "Юйшуй", "Цзинчжэ", "Чуньфэнь",
+    "Цинмин", "Гуюй", "Лися", "Сяомань", "Манчжун", "Сячжи",
+    "Сяошу", "Дашу", "Лицю", "Чушу", "Байлу", "Цюфэнь",
+    "Ханьлу", "Шуанцзян", "Лидун", "Сяосюэ", "Дасюэ", "Дунчжи",
 };
 
 static constexpr int kFirstGregorianMonth = 1;
@@ -115,24 +115,24 @@ static constexpr uint8_t kSolarTermDays[][kSolarTermsPerYear] = {
 };
 
 static const CalendarFestivalRule kGregorianFestivals[] = {
-    {1, 1, "元旦"},
-    {2, 14, "情人节"},
-    {3, 8, "妇女节"},
-    {5, 1, "劳动节"},
-    {6, 1, "儿童节"},
-    {9, 10, "教师节"},
-    {10, 1, "国庆"},
-    {12, 25, "圣诞"},
+    {1, 1, "Новый год"},
+    {2, 14, "Св.Валентин"},
+    {3, 8, "8 марта"},
+    {5, 1, "1 мая"},
+    {6, 1, "День детей"},
+    {9, 10, "День учителя"},
+    {10, 1, "День КНР"},
+    {12, 25, "Рождество"},
 };
 
 static const CalendarFestivalRule kLunarFestivals[] = {
-    {1, 1, "春节"},
-    {1, 15, "元宵"},
-    {5, 5, "端午"},
-    {7, 7, "七夕"},
-    {8, 15, "中秋"},
-    {9, 9, "重阳"},
-    {12, 8, "腊八"},
+    {1, 1, "Чуньцзе"},
+    {1, 15, "Юаньсяо"},
+    {5, 5, "Дуаньу"},
+    {7, 7, "Циси"},
+    {8, 15, "Чжунцю"},
+    {9, 9, "Чунъян"},
+    {12, 8, "Лаба"},
 };
 static_assert(array_count(kLunarYears) > 0, "lunar year table must not be empty");
 static_assert(kLunarYears[0].year <= kMinValidYear &&
@@ -302,7 +302,7 @@ static void set_calendar_subtext(CalendarDayInfo *info, const char *text)
 static void set_calendar_lunar_month_subtext(CalendarDayInfo *info)
 {
     int written = snprintf(info->subtext, sizeof(info->subtext), kLunarMonthDisplayFormat,
-                           info->lunar_leap ? "闰" : "",
+                           info->lunar_leap ? "В" : "",
                            kLunarMonthNames[info->lunar_month]);
     if (app_text::format_failed(written, sizeof(info->subtext))) {
         set_calendar_subtext(info, nullptr);

@@ -2,9 +2,9 @@
 #pragma once
 
 constexpr const char *kClockWeatherCityPlaceholder = "--";
-constexpr const char *kClockWeatherInfoWaitingText = "等待数据";
-constexpr const char *kClockWeatherInfoSyncingText = "天气同步中";
-constexpr const char *kClockWeatherInfoMissingApiKeyText = "设置 API Key";
+constexpr const char *kClockWeatherInfoWaitingText = "Загрузка";
+constexpr const char *kClockWeatherInfoSyncingText = "Синхр...";
+constexpr const char *kClockWeatherInfoMissingApiKeyText = "Нет API";
 constexpr const char *kClockWeatherTempPlaceholder = "--℃";
 constexpr const char *kClockWeatherHumidityPlaceholder = "--%";
 constexpr const char *kClockWeatherUnknownIconCode = "999";

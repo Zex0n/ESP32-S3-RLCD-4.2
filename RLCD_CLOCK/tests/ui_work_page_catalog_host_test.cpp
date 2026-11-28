@@ -170,13 +170,13 @@ int main()
     expect_default_order();
 
     const char *const expected_names[kWorkPageCount] = {
-        "天气时钟",
-        "图片时钟",
-        "天气看板",
-        "温湿时钟",
-        "日历",
-        "温湿历史",
-        "小智AI", "聚合时钟",
+        "Погода",
+        "Галерея",
+        "Метеостанция",
+        "Климат-часы",
+        "Календарь",
+        "История",
+        "Сяочжи AI", "Сводка",
     };
     const WorkPageDataRequirements expected_data[kWorkPageCount] = {
         {true, false, false},
@@ -197,7 +197,7 @@ int main()
                expected_data[page].extended_weather);
         assert(actual.daily_saying == expected_data[page].daily_saying);
     }
-    assert(strcmp(work_page_name(-1), "未知页面") == 0);
+    assert(strcmp(work_page_name(-1), "Неизвестно") == 0);
 
     assert(work_page_requires_network(kWorkPageWeatherClock));
     assert(work_page_requires_network(kWorkPageGallery));

@@ -62,57 +62,57 @@ int main()
     assert(!settings_secondary_index_valid(kSettingsSecondaryMaxCount));
 
     populate_settings_secondary_items(kSettingsPrimaryNetwork, state, items);
-    expect_text(items, kNetworkSettingsNtpItem, "同步时间");
-    expect_text(items, kNetworkSettingsWeatherItem, "同步天气");
-    expect_text(items, kNetworkSettingsSayingItem, "更新一言");
-    expect_text(items, kNetworkSettingsWeatherCityItem, "天气城市 自动");
+    expect_text(items, kNetworkSettingsNtpItem, "Синхр. времени");
+    expect_text(items, kNetworkSettingsWeatherItem, "Синхр. погоды");
+    expect_text(items, kNetworkSettingsSayingItem, "Обновить цитату");
+    expect_text(items, kNetworkSettingsWeatherCityItem, "Город: авто");
 
     manual_weather_city_store("杭州");
     memset(items, 0, sizeof(items));
     populate_settings_secondary_items(kSettingsPrimaryNetwork, state, items);
-    expect_text(items, kNetworkSettingsWeatherCityItem, "天气城市 杭州");
+    expect_text(items, kNetworkSettingsWeatherCityItem, "Город: 杭州");
 
     memset(items, 0, sizeof(items));
     populate_settings_secondary_items(kSettingsPrimarySound, state, items);
-    expect_text(items, kSoundSettingsVolumeItem, "音量 60%");
-    expect_text(items, kSoundSettingsSoundItem, "声音选择 3");
-    expect_text(items, kSoundSettingsHourlyItem, "整点提醒 7:00 - 22:00");
-    expect_text(items, kSoundSettingsAllDayItem, "全天提醒 0:00 - 24:00");
+    expect_text(items, kSoundSettingsVolumeItem, "Громкость 60%");
+    expect_text(items, kSoundSettingsSoundItem, "Звук 3");
+    expect_text(items, kSoundSettingsHourlyItem, "Почасовой 7:00-22:00");
+    expect_text(items, kSoundSettingsAllDayItem, "Весь день 0:00-24:00");
 
     memset(items, 0, sizeof(items));
     populate_settings_secondary_items(kSettingsPrimaryDisplay, state, items);
-    expect_text(items, kDisplaySettingsPageSwitchItem, "页面开关");
-    expect_text(items, kDisplaySettingsOrderItem, "页面顺序");
-    expect_text(items, kDisplaySettingsXiaozhiAutoReturnItem, "小智节能");
-    expect_text(items, kDisplaySettingsAlarmItem, "闹钟 --:--");
-    expect_text(items, kDisplaySettingsGalleryRotationItem, "图片切换 24h");
+    expect_text(items, kDisplaySettingsPageSwitchItem, "Вкл. страниц");
+    expect_text(items, kDisplaySettingsOrderItem, "Порядок страниц");
+    expect_text(items, kDisplaySettingsXiaozhiAutoReturnItem, "Сяочжи эко");
+    expect_text(items, kDisplaySettingsAlarmItem, "Будильник --:--");
+    expect_text(items, kDisplaySettingsGalleryRotationItem, "Смена фото 24h");
 
     gallery_rotation_period_store(kGalleryRotation30Minutes);
     memset(items, 0, sizeof(items));
     populate_settings_secondary_items(kSettingsPrimaryDisplay, state, items);
-    expect_text(items, kDisplaySettingsGalleryRotationItem, "图片切换 24h");
+    expect_text(items, kDisplaySettingsGalleryRotationItem, "Смена фото 24h");
 
     s_custom_gallery_count = 3;
     memset(items, 0, sizeof(items));
     populate_settings_secondary_items(kSettingsPrimaryDisplay, state, items);
-    expect_text(items, kDisplaySettingsGalleryRotationItem, "图片切换 30m");
+    expect_text(items, kDisplaySettingsGalleryRotationItem, "Смена фото 30m");
 
     state.alarm_enabled = true;
     state.alarm_hour = 6;
     state.alarm_minute = 30;
     memset(items, 0, sizeof(items));
     populate_settings_secondary_items(kSettingsPrimaryDisplay, state, items);
-    expect_text(items, kDisplaySettingsAlarmItem, "闹钟 06:30");
+    expect_text(items, kDisplaySettingsAlarmItem, "Будильник 06:30");
 
     offline_mode_enabled_store(true);
     settings_confirmation_request(SettingsConfirmation::kFactoryReset);
     memset(items, 0, sizeof(items));
     populate_settings_secondary_items(kSettingsPrimarySystem, state, items);
-    expect_text(items, kSystemSettingsOfflineItem, "离线模式 开");
-    expect_text(items, kSystemSettingsNetworkDiagItem, "网络检测");
-    expect_text(items, kSystemSettingsFactoryResetItem, "确认恢复");
-    expect_text(items, kSystemSettingsInfoItem, "关于本机");
-    expect_text(items, kSystemSettingsOtaItem, "检查更新");
+    expect_text(items, kSystemSettingsOfflineItem, "Офлайн вкл");
+    expect_text(items, kSystemSettingsNetworkDiagItem, "Диагностика сети");
+    expect_text(items, kSystemSettingsFactoryResetItem, "Подтвердить");
+    expect_text(items, kSystemSettingsInfoItem, "О приборе");
+    expect_text(items, kSystemSettingsOtaItem, "Проверка обновлений");
 
     return 0;
 }

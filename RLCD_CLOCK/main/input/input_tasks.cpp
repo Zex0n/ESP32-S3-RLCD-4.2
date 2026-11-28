@@ -22,6 +22,8 @@
 #include "ui_task_notify.h"
 #include "ui_work_page_catalog.h"
 #include "wifi_portal_state.h"
+#include "work_page_ids.h"
+#include "xiaozhi_ai.h"
 
 #include "esp_sleep.h"
 #include "esp_log.h"
@@ -36,6 +38,7 @@
 #define BUTTON_EDGE_WAKEUP_READY_LOG_FORMAT "button edge wakeup ready"
 #define BUTTON_SWITCH_WORK_PAGE_LOG_FORMAT "switch work page: %d"
 #define BUTTON_SHOW_SETTINGS_LOG_FORMAT "key button clicked, showing settings page"
+#define BUTTON_AI_ACTIVATE_LOG_FORMAT "boot long press on AI page, activating assistant"
 
 namespace {
 constexpr int kButtonDebounceMs = 18;
@@ -46,7 +49,7 @@ constexpr uint64_t kKeyButtonPinMask = 1ULL << kKeyButtonGpio;
 constexpr uint64_t kButtonInputPinMask = kBootButtonPinMask | kKeyButtonPinMask;
 constexpr TickType_t kButtonDebounceTicks = pdMS_TO_TICKS(kButtonDebounceMs);
 constexpr TickType_t kButtonLongPressTicks = pdMS_TO_TICKS(kButtonLongPressMs);
-constexpr const char *kSettingsBusyFeedbackText = "请等待操作完成";
+constexpr const char *kSettingsBusyFeedbackText = "Дождитесь завершения";
 TaskNotificationTarget s_button_task_target;
 
 static_assert(kButtonLongPressMs > kButtonDebounceMs,
@@ -224,6 +227,7 @@ void button_task(void *)
     TickType_t key_pressed_since = 0;
     bool key_press_opened_settings = false;
     bool key_long_handled = false;
+    bool boot_long_handled = false;
     bool boot_press_stopped_alert = false;
     bool key_press_stopped_alert = false;
 
@@ -241,6 +245,21 @@ void button_task(void *)
                 if (settings_page_requested()) {
                     settings_activity_record(now);
                 }
+            } else if (!boot_press_stopped_alert &&
+                       !boot_long_handled &&
+                       active_work_page_load() == kWorkPageXiaozhiAI &&
+                       !settings_page_requested() &&
+                       !info_page_requested() &&
+                       !network_diag_page_requested() &&
+                       !setup_portal_active_load() &&
+                       !battery_low_mode_load() &&
+                       button_press_is_long(now - boot_pressed_since)) {
+                // Long BOOT on the AI page acts as push-to-talk, mirroring a
+                // wake-word detection without consuming the short-press page
+                // switch below.
+                boot_long_handled = true;
+                ESP_LOGI(TAG, BUTTON_AI_ACTIVATE_LOG_FORMAT);
+                xiaozhi_ai_request_activation();
             }
         } else {
             if (boot_pressed_since != 0 && boot_press_stopped_alert) {
@@ -268,6 +287,7 @@ void button_task(void *)
             }
             boot_pressed_since = 0;
             boot_press_stopped_alert = false;
+            boot_long_handled = false;
         }
 
         if (key_pressed) {

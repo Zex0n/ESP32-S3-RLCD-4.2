@@ -31,13 +31,13 @@ constexpr uint32_t kBootScreenSetupDelayMs = 1500;
 constexpr int kBootScreenCompletePercent = 100;
 constexpr int kBootNtpMinRemainingMs = 600;
 constexpr size_t kBootSetupDetailTextSize = 64;
-constexpr const char *kBootDetailStartingClock = "Starting clock";
-constexpr const char *kBootDetailPowerLockUnavailable = "Power lock unavailable";
-constexpr const char *kBootDetailSynchronizingTime = "Synchronizing time";
-constexpr const char *kBootDetailPageDataQueued = "Page data queued";
-constexpr const char *kBootDetailBackgroundRefresh = "Refreshing after startup";
-constexpr const char *kBootSetupDetailFallback = "Setup AP: --";
-constexpr const char *kBootSetupDetailFormat = "Setup AP: %s";
+constexpr const char *kBootDetailStartingClock = "Запуск часов";
+constexpr const char *kBootDetailPowerLockUnavailable = "Нет блокировки питания";
+constexpr const char *kBootDetailSynchronizingTime = "Синхронизация времени";
+constexpr const char *kBootDetailPageDataQueued = "Данные страниц в очереди";
+constexpr const char *kBootDetailBackgroundRefresh = "Обновление после старта";
+constexpr const char *kBootSetupDetailFallback = "Точка AP: --";
+constexpr const char *kBootSetupDetailFormat = "Точка AP: %s";
 constexpr const char *kBootRtcInvalidNtpPriorityLog =
     "system time invalid after Wi-Fi connect, prioritizing boot NTP";
 constexpr const char *kBootPageDataDeferredLog =
@@ -116,7 +116,7 @@ int boot_sync_remaining_ms()
 void run_boot_connectivity_sync()
 {
     if (offline_mode_enabled_load()) {
-        update_boot_screen(kBootScreenCompletePercent, "Offline mode", "Using RTC time");
+        update_boot_screen(kBootScreenCompletePercent, "Офлайн-режим", "Время RTC");
         vTaskDelay(pdMS_TO_TICKS(kBootScreenOfflineDelayMs));
         return;
     }
@@ -125,12 +125,12 @@ void run_boot_connectivity_sync()
         !network_wifi_ssid_snapshot(wifi_ssid, sizeof(wifi_ssid))) {
         char detail[kBootSetupDetailTextSize] = {};
         format_boot_setup_detail(detail, sizeof(detail));
-        update_boot_screen(kBootScreenCompletePercent, "Setup mode", detail);
+        update_boot_screen(kBootScreenCompletePercent, "Режим настройки", detail);
         vTaskDelay(pdMS_TO_TICKS(kBootScreenSetupDelayMs));
         return;
     }
 
-    update_boot_screen(18, "Connecting Wi-Fi", wifi_ssid);
+    update_boot_screen(18, "Подключение Wi-Fi", wifi_ssid);
     NetworkAwakeLockGuard awake_lock;
     BootSyncDeadlineGuard deadline_guard;
     if (!awake_lock.locked()) {
@@ -142,7 +142,7 @@ void run_boot_connectivity_sync()
         return;
     }
     if (!start_wifi_radio(false)) {
-        update_boot_screen(kBootScreenCompletePercent, "Wi-Fi start failed", kBootDetailStartingClock);
+        update_boot_screen(kBootScreenCompletePercent, "Сбой запуска Wi-Fi", kBootDetailStartingClock);
         awake_lock.release();
         // A running radio can fail while being reconfigured. Register a real
         // close request after releasing this session's PM lock so that rare
@@ -156,13 +156,13 @@ void run_boot_connectivity_sync()
                                    ? remaining_ms
                                    : kBootWifiConnectTimeoutMs;
     if (!wait_for_wifi_connected(wifi_timeout_ms)) {
-        update_boot_screen(kBootScreenCompletePercent, "Wi-Fi timeout", "Check SSID or password");
+        update_boot_screen(kBootScreenCompletePercent, "Тайм-аут Wi-Fi", "Проверьте SSID и пароль");
         finish_boot_network_session(awake_lock);
         vTaskDelay(pdMS_TO_TICKS(kBootScreenShortDelayMs));
         return;
     }
 
-    update_boot_screen(42, "Wi-Fi connected", "Checking time");
+    update_boot_screen(42, "Wi-Fi подключён", "Проверка времени");
     ESP_LOGI(TAG, "%s", kBootPageDataDeferredLog);
     bool ntp_attempted = false;
     bool ntp_ok = false;
@@ -171,20 +171,20 @@ void run_boot_connectivity_sync()
         remaining_ms = boot_sync_remaining_ms();
         if (remaining_ms > kBootNtpMinRemainingMs) {
             ntp_attempted = true;
-            update_boot_screen(46, kBootDetailSynchronizingTime, "Restoring lost RTC time");
+            update_boot_screen(46, kBootDetailSynchronizingTime, "Восстановление RTC");
             ntp_ok = perform_ntp_sync(kBootNtpRetries);
             update_boot_screen(72,
-                               ntp_ok ? "Time synchronized" : "NTP retry later",
-                               ntp_ok ? kBootDetailPageDataQueued : "Will retry in background");
+                               ntp_ok ? "Время синхронизировано" : "NTP: повтор позже",
+                               ntp_ok ? kBootDetailPageDataQueued : "Повтор в фоне");
         }
     }
     remaining_ms = boot_sync_remaining_ms();
     if (!ntp_attempted && remaining_ms > kBootNtpMinRemainingMs) {
-        update_boot_screen(82, kBootDetailSynchronizingTime, "Short NTP check");
+        update_boot_screen(82, kBootDetailSynchronizingTime, "Краткая проверка NTP");
         ntp_ok = perform_ntp_sync(kBootNtpRetries);
     }
     update_boot_screen(kBootScreenCompletePercent,
-                       ntp_ok ? "Time synchronized" : "NTP retry later",
+                       ntp_ok ? "Время синхронизировано" : "NTP: повтор позже",
                        kBootDetailBackgroundRefresh);
 
     finish_boot_network_session(awake_lock);

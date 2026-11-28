@@ -16,13 +16,13 @@
 namespace {
 
 constexpr const char *kTag = "WeatherClock";
-constexpr const char *kActivatingStatus = "正在连接小智服务";
-constexpr const char *kBindingStatus = "请绑定设备";
-constexpr const char *kReadyStatus = "等待唤醒词";
-constexpr const char *kErrorStatus = "小智服务不可用";
-constexpr const char *kBoundDetail = "说出唤醒词即可开始对话";
-constexpr const char *kActivationFailureDetail = "稍后将自动重试";
-constexpr const char *kBindingFallbackDetail = "请在小智服务中输入绑定 ID";
+constexpr const char *kActivatingStatus = "Подключение к Сяочжи";
+constexpr const char *kBindingStatus = "Привяжите устройство";
+constexpr const char *kReadyStatus = "Ожидание wake-слова";
+constexpr const char *kErrorStatus = "Сяочжи недоступен";
+constexpr const char *kBoundDetail = "Скажите wake-слово для начала";
+constexpr const char *kActivationFailureDetail = "Повтор позже автоматически";
+constexpr const char *kBindingFallbackDetail = "Введите ID на сервисе Сяочжи";
 
 std::atomic<bool> s_activation_scratch_in_use{false};
 XiaozhiActivationScratch *s_activation_scratch = nullptr;
@@ -131,12 +131,12 @@ void xiaozhi_activate_or_restore_session()
     }
     xiaozhi_snapshot_set(kXiaozhiAiActivating,
                          kActivatingStatus,
-                         "正在请求设备绑定信息");
+                         "Запрос данных привязки");
     ActivationScratchLease scratch_lease;
     if (!scratch_lease) {
         xiaozhi_snapshot_set(kXiaozhiAiError,
                              kErrorStatus,
-                             "小智内存不足，请稍后重试");
+                             "Мало памяти, повторите позже");
         return;
     }
     XiaozhiActivationScratch *scratch = scratch_lease.get();

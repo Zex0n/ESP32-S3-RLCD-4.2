@@ -15,8 +15,8 @@ inline constexpr int kTempTitleY = 67;
 inline constexpr int kHumiTitleY = 172;
 inline constexpr int kTitleWidth = 80;
 inline constexpr int kTitleHeight = 24;
-inline constexpr char kTempTitle[] = "温度";
-inline constexpr char kHumiTitle[] = "湿度";
+inline constexpr char kTempTitle[] = "Темп.";
+inline constexpr char kHumiTitle[] = "Влажн.";
 
 inline constexpr int kPlotX = 34;
 inline constexpr int kTempPlotY = 10;

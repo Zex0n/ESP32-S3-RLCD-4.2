@@ -208,7 +208,7 @@ void build_clock_header(lv_obj_t *screen)
                                     kClockDateLabelY,
                                     kClockDateLabelWidth,
                                     kClockDateLabelHeight,
-                                    "----/--/-- / 星期-");
+                                    "----/--/-- / --");
     if (objects.date_label) {
         lv_obj_set_style_text_align(objects.date_label, LV_TEXT_ALIGN_RIGHT, LV_PART_MAIN);
     } else {

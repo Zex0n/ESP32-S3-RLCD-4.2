@@ -36,7 +36,7 @@ inline constexpr int kSubTextY = 20;
 inline constexpr int kSubTextHeight = 12;
 inline constexpr int kDayTextSize = 4;
 inline constexpr const char *kWeekdays[kCalendarWeekdayCount] = {
-    "日", "一", "二", "三", "四", "五", "六",
+    "Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб",
 };
 
 static_assert(kCanvasWidth > 0 && kCanvasHeight > 0,

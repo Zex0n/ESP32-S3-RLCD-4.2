@@ -341,7 +341,7 @@ void build_flip_date_panel(lv_obj_t *screen, FlipClockObjectRefs &objects)
                                 kFlipLunarTextY,
                                 kFlipLunarTextH,
                                 kFlipDayPlaceholder,
-                                &zh_flip_lunar_22);
+                                &zh_font_16);
 }
 
 } // namespace

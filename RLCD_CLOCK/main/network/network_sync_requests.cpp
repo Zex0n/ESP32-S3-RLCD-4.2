@@ -37,18 +37,18 @@ static_assert((kNetworkRequestClearBits & kOtaCheckBit) != 0 &&
               "network request clear bits must include OTA request bits");
 static_assert((kNetworkRequestClearBits & kNetworkStateChangedBit) == 0,
               "network runtime state notification is not a sync request");
-constexpr const char *kNetworkStatusOfflineModeEnabled = "离线模式已开启";
-constexpr const char *kNetworkStatusWifiNotConfigured = "未配置 WiFi";
-constexpr const char *kNetworkDiagIpLocationWifiNotConfigured = "IP定位: WiFi未配置";
-constexpr const char *kNetworkSyncTimeComplete = "时间同步完成";
-constexpr const char *kNetworkSyncWeatherComplete = "天气同步完成";
-constexpr const char *kNetworkSyncSayingComplete = "一言更新完成";
-constexpr const char *kNetworkSyncNetworkDiagComplete = "网络检测完成";
-constexpr const char *kNetworkSyncTimeFailed = "时间同步失败";
-constexpr const char *kNetworkSyncWeatherFailed = "天气同步失败";
-constexpr const char *kNetworkSyncSayingFailed = "一言更新失败";
-constexpr const char *kNetworkSyncLowBatterySkipped = "电量低，已跳过";
-constexpr const char *kNetworkSyncNetworkDiagCanceled = "网络检测已取消";
+constexpr const char *kNetworkStatusOfflineModeEnabled = "Офлайн-режим включён";
+constexpr const char *kNetworkStatusWifiNotConfigured = "WiFi не настроен";
+constexpr const char *kNetworkDiagIpLocationWifiNotConfigured = "IP-гео: WiFi не настроен";
+constexpr const char *kNetworkSyncTimeComplete = "Время синхронизировано";
+constexpr const char *kNetworkSyncWeatherComplete = "Погода синхронизирована";
+constexpr const char *kNetworkSyncSayingComplete = "Цитата обновлена";
+constexpr const char *kNetworkSyncNetworkDiagComplete = "Диагностика завершена";
+constexpr const char *kNetworkSyncTimeFailed = "Сбой синхр. времени";
+constexpr const char *kNetworkSyncWeatherFailed = "Сбой синхр. погоды";
+constexpr const char *kNetworkSyncSayingFailed = "Сбой обновления цитаты";
+constexpr const char *kNetworkSyncLowBatterySkipped = "Пропущено: мало заряда";
+constexpr const char *kNetworkSyncNetworkDiagCanceled = "Диагностика отменена";
 constexpr uint8_t kNetworkSnapshotYieldAttempts = 8;
 static_assert(kNetworkSnapshotYieldAttempts > 1,
               "network snapshot contention must yield before sleeping");

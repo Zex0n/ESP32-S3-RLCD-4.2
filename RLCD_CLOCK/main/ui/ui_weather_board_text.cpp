@@ -16,20 +16,20 @@ constexpr const char *kForecastDateFormat = "%d-%d-%d";
 constexpr int kForecastDateFieldCount = 3;
 constexpr int kWeatherBoardWeekdayCount = 7;
 constexpr const char *kWeatherBoardWeekdayNames[kWeatherBoardWeekdayCount] = {
-    "周日", "周一", "周二", "周三", "周四", "周五", "周六",
+    "Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб",
 };
-constexpr const char *kForecastShortDateFormat = "%d日";
+constexpr const char *kForecastShortDateFormat = "%d";
 constexpr const char *kForecastDateLineFormat = "%s\n%s";
 constexpr const char *kForecastTempRangeFormat = "%s/%s";
-constexpr const char *kWeatherBoardTodayRangeFormat = "今日 %s/%s C";
-constexpr const char *kWeatherBoardAlertPrefix = "预警 ";
+constexpr const char *kWeatherBoardTodayRangeFormat = "Сег. %s/%s C";
+constexpr const char *kWeatherBoardAlertPrefix = "Внимание: ";
 constexpr const char *kWeatherBoardAlertSeparator = " / ";
 constexpr const char *kWeatherBoardTimePlaceholder = "--:--";
-constexpr const char *kWeatherBoardAirFormat = "AQI %s %s";
-constexpr const char *kWeatherBoardHumidityFormat = "湿度 %s%%";
-constexpr const char *kWeatherBoardWindFormat = "%s %s级";
-constexpr const char *kWeatherBoardSunriseFormat = "日出 %s";
-constexpr const char *kWeatherBoardSunsetFormat = "日落 %s";
+constexpr const char *kWeatherBoardAirFormat = "%s %s";
+constexpr const char *kWeatherBoardHumidityFormat = "Влажн. %s%%";
+constexpr const char *kWeatherBoardWindFormat = "%s %s бал.";
+constexpr const char *kWeatherBoardSunriseFormat = "Восход %s";
+constexpr const char *kWeatherBoardSunsetFormat = "Закат %s";
 constexpr int kWeatherBoardMaxAlertTitles = 3;
 constexpr size_t kForecastShortDateSize = 8;
 
@@ -146,7 +146,7 @@ void format_weather_board_alert_line(const WeatherAlertData &alert,
         return;
     }
     if(weather_provider_load()==WeatherProvider::kOpenMeteo) {
-        strlcpy(out,"Open-Meteo / CAMS：不支持预警",out_len);
+        strlcpy(out,"Open-Meteo/CAMS: нет предупреждений",out_len);
         return;
     }
     if (!alert.active || alert.count <= 0 || !alert.titles[0][0]) {

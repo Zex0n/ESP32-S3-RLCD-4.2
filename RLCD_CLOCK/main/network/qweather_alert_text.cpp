@@ -8,7 +8,7 @@
 #include <string.h>
 
 namespace {
-constexpr size_t kWeatherAlertCompactTitleChars = 6;
+constexpr size_t kWeatherAlertCompactTitleChars = 11;
 constexpr unsigned char kUtf8AsciiMask = 0x80;
 constexpr unsigned char kUtf8TwoByteMask = 0xE0;
 constexpr unsigned char kUtf8TwoBytePrefix = 0xC0;
@@ -22,8 +22,8 @@ constexpr size_t kUtf8OneByteLen = 1;
 constexpr size_t kUtf8TwoByteLen = 2;
 constexpr size_t kUtf8ThreeByteLen = 3;
 constexpr size_t kUtf8FourByteLen = 4;
-constexpr const char *kWeatherAlertEventColorFormat = "%s%s%s";
-constexpr const char *kWeatherAlertEventOnlyFormat = "%s%s";
+constexpr const char *kWeatherAlertEventColorFormat = "%s %s %s";
+constexpr const char *kWeatherAlertEventOnlyFormat = "%s %s";
 
 struct WarningColorInfo {
     const char *code;
@@ -33,12 +33,12 @@ struct WarningColorInfo {
 };
 
 constexpr WarningColorInfo kWarningColors[] = {
-    {"blue", "蓝色", "蓝", 2},
-    {"yellow", "黄色", "黄", 3},
-    {"orange", "橙色", "橙", 4},
-    {"red", "红色", "红", 5},
-    {"white", "白色", "白", 1},
-    {"black", "黑色", "黑", 1},
+    {"blue", "синий", "син", 2},
+    {"yellow", "жёлтый", "жёлт", 3},
+    {"orange", "оранжевый", "оранж", 4},
+    {"red", "красный", "красн", 5},
+    {"white", "белый", "бел", 1},
+    {"black", "чёрный", "чёрн", 1},
 };
 
 constexpr bool warning_color_table_valid()

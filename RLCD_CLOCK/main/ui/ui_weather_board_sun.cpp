@@ -7,9 +7,9 @@
 
 namespace {
 constexpr const char *kWeatherBoardTimeParseFormat = "%d:%d";
-constexpr const char *kWeatherBoardSunCountdownFormat = "距%s %02d:%02d";
-constexpr const char *kWeatherBoardSunTargetSunrise = "日出";
-constexpr const char *kWeatherBoardSunTargetSunset = "日落";
+constexpr const char *kWeatherBoardSunCountdownFormat = "%s -%d:%02d";
+constexpr const char *kWeatherBoardSunTargetSunrise = "Восход";
+constexpr const char *kWeatherBoardSunTargetSunset = "Закат";
 constexpr int kHoursPerDay = 24;
 constexpr int kMinutesPerHour = 60;
 constexpr int kSecondsPerMinute = 60;

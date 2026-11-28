@@ -134,7 +134,7 @@ int collect_visible_work_page_order(int *indices,
 #define SETTINGS_SECONDARY_LABEL_CREATE_FAILED_FORMAT "settings secondary label create failed index=%d"
 #define SETTINGS_SWITCH_DOT_CREATE_FAILED_FORMAT "settings switch dot create failed index=%d"
 
-constexpr const char *kSettingsPrimaryItems[kSettingsPrimaryCount] = {"网络", "声音", "显示", "系统"};
+constexpr const char *kSettingsPrimaryItems[kSettingsPrimaryCount] = {"Сеть", "Звук", "Экран", "Система"};
 constexpr const char *kSettingsPageOrderEntryFormat = "%d %s";
 #define SETTINGS_SWITCH_SLOT_INDEX_OUT_OF_RANGE_FORMAT "settings switch slot index out of range: %d"
 constexpr const char *kSettingsLabelPlaceholder = "--";
@@ -285,7 +285,7 @@ void build_settings_page()
                         18,
                         352,
                         28,
-                        "设置",
+                        "Настройки",
                         "settings title create failed");
     settings_attach_title_icon(title);
     make_black_bar(screen, 24, 52, 352, 3);
@@ -340,7 +340,7 @@ void build_settings_page()
                         270,
                         352,
                         22,
-                        "KEY选择  长按返回  BOOT确认",
+                        "KEY выбор  Долгое назад  BOOT ОК",
                         "settings hint label create failed");
 }
 

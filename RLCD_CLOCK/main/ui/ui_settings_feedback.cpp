@@ -27,9 +27,9 @@ uint32_t s_settings_sync_generation = 0;
 EXT_RAM_BSS_ATTR char s_settings_feedback_text[kSettingsFeedbackTextLen] = {};
 TickType_t s_settings_feedback_until_tick = 0;
 #define SETTINGS_MANUAL_SYNC_TIMEOUT_LOG_FORMAT "settings manual sync timeout: op=%d"
-constexpr const char *kSettingsNtpTimeoutFeedback = "时间同步超时";
-constexpr const char *kSettingsWeatherTimeoutFeedback = "天气同步超时";
-constexpr const char *kSettingsSayingTimeoutFeedback = "一言更新超时";
+constexpr const char *kSettingsNtpTimeoutFeedback = "Тайм-аут синхр. времени";
+constexpr const char *kSettingsWeatherTimeoutFeedback = "Тайм-аут синхр. погоды";
+constexpr const char *kSettingsSayingTimeoutFeedback = "Тайм-аут цитаты";
 static_assert(sizeof(s_settings_feedback_text) == kSettingsFeedbackTextLen,
               "settings feedback storage must match the public text contract");
 static_assert(kSettingsSyncNone == 0, "settings sync state default must mean idle");

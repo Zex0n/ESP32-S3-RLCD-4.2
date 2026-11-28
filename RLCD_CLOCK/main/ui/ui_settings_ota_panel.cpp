@@ -27,14 +27,14 @@ constexpr size_t kSettingsOtaLineTextSize = 96;
 constexpr size_t kSettingsOtaHintTextSize = 48;
 constexpr const char *kSettingsOtaUpdatingWithSpeedFormat = "OTA %d%%  %d KB/s";
 constexpr const char *kSettingsOtaUpdatingFormat = "OTA %d%%";
-constexpr const char *kSettingsOtaCurrentVersionFormat = "当前版本 %s";
+constexpr const char *kSettingsOtaCurrentVersionFormat = "Текущая версия %s";
 constexpr const char *kSettingsOtaLinePlaceholder = "OTA --";
-constexpr const char *kSettingsOtaHintDownloading = "下载中，请等待";
-constexpr const char *kSettingsOtaHintInstall = "BOOT安装更新";
-constexpr const char *kSettingsOtaHintChecking = "正在检查，请等待";
-constexpr const char *kSettingsOtaHintRebooting = "即将重启";
-constexpr const char *kSettingsOtaHintRetry = "BOOT重新检查";
-constexpr const char *kSettingsOtaHintCheck = "BOOT开始检查";
+constexpr const char *kSettingsOtaHintDownloading = "Загрузка, подождите";
+constexpr const char *kSettingsOtaHintInstall = "BOOT: установить";
+constexpr const char *kSettingsOtaHintChecking = "Проверка, подождите";
+constexpr const char *kSettingsOtaHintRebooting = "Перезагрузка...";
+constexpr const char *kSettingsOtaHintRetry = "BOOT: повторить";
+constexpr const char *kSettingsOtaHintCheck = "BOOT: проверить";
 int settings_ota_progress_fill_width(int progress)
 {
     int clamped = progress;

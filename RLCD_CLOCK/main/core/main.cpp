@@ -341,7 +341,7 @@ extern "C" void app_main(void)
 
     (void)load_saved_config();
     Rtc_Setup(&i2c, 0x51);
-    setenv("TZ", "CST-8", 1);
+    setenv("TZ", "UTC-3", 1);
     tzset();
     restore_system_time_from_rtc();
     load_battery_charge_history();

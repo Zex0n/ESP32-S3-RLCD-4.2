@@ -1,4 +1,5 @@
-// 为聚合时钟日期区计算农历两行文案：节气日显示「今日」和节气名。
+// 为聚合时钟日期区计算农历两行文案：本地化为俄语缩写（М1..М12、Л1..Л30、闰月前缀 «В»），
+// 节气分支禁用——54px 日期列放不下西里尔节气的名称，节气仍显示在日历页。
 #pragma once
 
 #include "app_text_format.h"
@@ -7,7 +8,6 @@
 #include <stdio.h>
 #include <string.h>
 
-inline constexpr const char *kAggregateClockTodayText = "今日";
 inline constexpr const char *kAggregateClockDatePlaceholder = "--";
 inline constexpr size_t kAggregateClockDayTextSize = 8;
 inline constexpr size_t kAggregateClockLunarTextSize = 16;
@@ -47,13 +47,6 @@ inline bool fill_aggregate_clock_date_text(int gregorian_day,
         set_aggregate_clock_date_field(out->day, sizeof(out->day), nullptr);
     }
 
-    const char *term = calendar_solar_term(info);
-    if (term && term[0]) {
-        set_aggregate_clock_date_field(out->month, sizeof(out->month), kAggregateClockTodayText);
-        set_aggregate_clock_date_field(out->lunar, sizeof(out->lunar), term);
-        return true;
-    }
-
     if (!lunar_ok) {
         set_aggregate_clock_date_field(out->month, sizeof(out->month), kAggregateClockDatePlaceholder);
         set_aggregate_clock_date_field(out->lunar, sizeof(out->lunar), kAggregateClockDatePlaceholder);
@@ -61,7 +54,7 @@ inline bool fill_aggregate_clock_date_text(int gregorian_day,
     }
 
     if (info.lunar_leap) {
-        const int written = snprintf(out->month, sizeof(out->month), "闰%s",
+        const int written = snprintf(out->month, sizeof(out->month), "В%s",
                                      calendar_lunar_month_text(info));
         if (app_text::format_failed(written, sizeof(out->month))) {
             set_aggregate_clock_date_field(out->month, sizeof(out->month), nullptr);

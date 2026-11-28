@@ -32,7 +32,7 @@ struct WeatherAlertData {
 struct WeatherForecastDay {
     bool valid = false;
     char date[12] = {};
-    char text[24] = {};
+    char text[32] = {};
     char icon[8] = {};
     char temp_max[8] = {};
     char temp_min[8] = {};
@@ -57,7 +57,7 @@ struct WeatherAirData {
     bool us_aqi = false;
     bool ready = false;
     char aqi[8] = {};
-    char category[16] = {};
+    char category[24] = {};
     char primary[16] = {};
     char pm2p5[8] = {};
     time_t updated_at = 0;

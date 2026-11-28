@@ -75,7 +75,7 @@ struct WorkPageStatusState {
 EXT_RAM_BSS_ATTR WorkPageStatusState s_work_status_pages[kWorkPageCount] = {};
 int s_last_temp_trend_drawn = kTrendDrawCacheInvalid;
 int s_last_humi_trend_drawn = kTrendDrawCacheInvalid;
-static constexpr const char *kStatusDatePlaceholder = "----/--/-- / 星期-";
+static constexpr const char *kStatusDatePlaceholder = "----/--/-- / --";
 static constexpr const char *kStatusSummaryPlaceholder = "-- C --%";
 static constexpr size_t kStatusSensorSummaryTextSize = 32;
 static constexpr const char *kStatusSensorSummaryFormat = "%.0f C %.0f%%";

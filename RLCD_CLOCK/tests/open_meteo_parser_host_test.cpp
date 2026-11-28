@@ -19,7 +19,7 @@ int main(int argc,char **argv)
     assert(weather_provider_load()==WeatherProvider::kOpenMeteo);
     assert(generation!=weather_provider_generation());
     weather_provider_store(WeatherProvider::kQweather);
-    const std::string good=R"({"utc_offset_seconds":28800,"current":{"time":"2026-09-19T12:00","temperature_2m":-2,"relative_humidity_2m":85,"weather_code":0,"is_day":0,"wind_speed_10m":5,"wind_direction_10m":45},"daily":{"time":["2026-09-19"],"temperature_2m_max":[5],"temperature_2m_min":[-3],"weather_code":[73],"sunrise":["2026-09-19T06:15"],"sunset":["2026-09-19T18:10"]}})";
+    const std::string good=R"({"utc_offset_seconds":10800,"current":{"time":"2026-09-19T12:00","temperature_2m":-2,"relative_humidity_2m":85,"weather_code":0,"is_day":0,"wind_speed_10m":5,"wind_direction_10m":45},"daily":{"time":["2026-09-19"],"temperature_2m_max":[5],"temperature_2m_min":[-3],"weather_code":[73],"sunrise":["2026-09-19T06:15"],"sunset":["2026-09-19T18:10"]}})";
     WeatherData w;WeatherForecastData f;
     assert(parse_open_meteo_weather(good.c_str(),&w,&f));
     assert(std::strcmp(w.temp,"-2")==0 && std::strcmp(w.icon,"150")==0);

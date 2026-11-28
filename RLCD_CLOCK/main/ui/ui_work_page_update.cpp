@@ -18,7 +18,7 @@
 #include "work_page_ids.h"
 
 namespace {
-constexpr const char *kUiDatePlaceholder = "----/--/-- / 星期-";
+constexpr const char *kUiDatePlaceholder = "----/--/-- / --";
 constexpr const char *kUiTimePlaceholder = "--:--";
 bool update_visible_work_page_body(const struct tm &local,
                                    const ClockUiTimeSnapshot &time_snapshot,

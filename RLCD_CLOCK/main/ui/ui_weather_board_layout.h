@@ -56,11 +56,11 @@ inline constexpr int kWeatherBoardMiddleColumnX = 148;
 // 盒内左内边距 2px，故盒子 X = 279 - 2 = 277；宽度放到屏幕右缘 400，
 // 以容纳“无持续风向 3级”这类长风向文案而不被 LV_LABEL_LONG_CLIP 截断。
 inline constexpr int kWeatherBoardRightColumnX = 277;
-inline constexpr int kWeatherBoardAirLabelW = 110;
-inline constexpr int kWeatherBoardHumidityLabelW = 86;
+inline constexpr int kWeatherBoardAirLabelW = 125;
+inline constexpr int kWeatherBoardHumidityLabelW = 125;
 inline constexpr int kWeatherBoardWindLabelW = 123;
-inline constexpr int kWeatherBoardSunriseLabelW = 110;
-inline constexpr int kWeatherBoardSunsetLabelW = 98;
+inline constexpr int kWeatherBoardSunriseLabelW = 126;
+inline constexpr int kWeatherBoardSunsetLabelW = 110;
 inline constexpr int kWeatherBoardSunCountdownLabelW = 123;
 
 inline constexpr int kWeatherBoardAlertX = 20;

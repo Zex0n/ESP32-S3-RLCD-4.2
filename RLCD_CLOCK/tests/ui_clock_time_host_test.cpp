@@ -29,14 +29,14 @@ int main()
     assert(start.date_key == 20260712);
     assert(start.hour_key == 192 * 24);
     assert(start.day_progress_filled == 0);
-    assert(strcmp(start.weekday, "星期日") == 0);
+    assert(strcmp(start.weekday, "Вс") == 0);
 
     struct tm noon = make_time(12, 0, 0, 3);
     ClockUiTimeSnapshot middle = clock_ui_time_snapshot(noon);
     assert(middle.second_key == 12 * 60 * 60);
     assert(middle.minute_key == 720);
     assert(middle.day_progress_filled == 30);
-    assert(strcmp(middle.weekday, "星期三") == 0);
+    assert(strcmp(middle.weekday, "Ср") == 0);
 
     struct tm day_end = make_time(23, 59, 59, 6);
     ClockUiTimeSnapshot end = clock_ui_time_snapshot(day_end);
@@ -44,7 +44,7 @@ int main()
     assert(end.minute_key == 1439);
     assert(end.hour_key == 192 * 24 + 23);
     assert(end.day_progress_filled == 59);
-    assert(strcmp(end.weekday, "星期六") == 0);
+    assert(strcmp(end.weekday, "Сб") == 0);
 
     struct tm invalid_weekday = make_time(8, 30, 0, 7);
     ClockUiTimeSnapshot invalid = clock_ui_time_snapshot(invalid_weekday);
@@ -52,7 +52,7 @@ int main()
 
     char date[48] = {};
     format_clock_date_text(date, sizeof(date), noon, middle.weekday);
-    assert(strcmp(date, "2026/07/12 / 星期三") == 0);
+    assert(strcmp(date, "2026/07/12 / Ср") == 0);
     char short_date[3] = {};
     format_clock_date_text(short_date, sizeof(short_date), noon, middle.weekday);
     assert(strcmp(short_date, "--") == 0);

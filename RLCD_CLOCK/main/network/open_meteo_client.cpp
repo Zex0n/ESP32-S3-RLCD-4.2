@@ -61,7 +61,7 @@ bool fetch_forecast(WeatherData *weather,WeatherForecastData *forecast)
     if(!coordinates(weather->lat,weather->lon))return false;
     char url[640];
     const int n=std::snprintf(url,sizeof(url),
-        "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&timezone=Asia%%2FShanghai&wind_speed_unit=ms&forecast_days=6&current=temperature_2m,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset",
+        "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&timezone=Europe%%2FMoscow&wind_speed_unit=ms&forecast_days=6&current=temperature_2m,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset",
         weather->lat,weather->lon);
     if(n<0 || static_cast<size_t>(n)>=sizeof(url))return false;
     ScopedHeapBuffer<char> response(kResponseBytes,HeapBufferInit::kUninitialized,HeapBufferStorage::kPsramPreferred);
@@ -72,7 +72,7 @@ bool fetch_air(const WeatherData &weather,WeatherAirData *air)
 {
     char url[256];
     const int n=std::snprintf(url,sizeof(url),
-        "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=%s&longitude=%s&current=us_aqi,pm2_5&timezone=Asia%%2FShanghai",
+        "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=%s&longitude=%s&current=us_aqi,pm2_5&timezone=Europe%%2FMoscow",
         weather.lat,weather.lon);
     if(n<0 || static_cast<size_t>(n)>=sizeof(url))return false;
     ScopedHeapBuffer<char> response(2048,HeapBufferInit::kUninitialized,HeapBufferStorage::kPsramPreferred);

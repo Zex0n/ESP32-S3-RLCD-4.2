@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <time.h>
 
-inline constexpr const char *kWeatherBoardSunCountdownPlaceholder = "距日落 --:--";
+inline constexpr const char *kWeatherBoardSunCountdownPlaceholder = "Закат --:--";
 
 struct WeatherBoardSunSchedule {
     bool ready = false;

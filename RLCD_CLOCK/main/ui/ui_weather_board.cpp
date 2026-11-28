@@ -84,8 +84,8 @@ struct ForecastCardUi {
 
 EXT_RAM_BSS_ATTR ForecastCardUi s_cards[kWeatherForecastDays];
 constexpr const char *kWeatherBoardUnknownIcon = "999";
-constexpr const char *kWeatherBoardWaitingData = "等待数据";
-constexpr const char *kWeatherBoardSyncing = "同步中";
+constexpr const char *kWeatherBoardWaitingData = "Ожидание данных";
+constexpr const char *kWeatherBoardSyncing = "Синхронизация";
 constexpr const char *kWeatherBoardCurrentUnitText = " C";
 constexpr size_t kForecastDateLineSize = 24;
 constexpr size_t kForecastTempRangeSize = 20;

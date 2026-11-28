@@ -200,8 +200,8 @@ void aggregate_clock_view_build(lv_obj_t *root,AggregateClockView &v,lv_color_t 
     panel(root,323,185,1,40,true);
     panel(root,248,238,134,56,true);
     stipple(root,372,242,8,48,Fade::Left,true);
-    v.city=label(root,26,180,126,20,"等待数据",&zh_font_16,true);
-    label(root,160,180,72,20,"今日天气",&zh_font_16,true);
+    v.city=label(root,26,180,126,20,"Ожидание",&zh_font_16,true);
+    label(root,160,180,72,20,"Сегодня",&zh_font_16,true);
     v.icon=label(root,31,215,48,38,"",&qweather_icons_36);
     lv_obj_add_event_cb(v.icon,[](lv_event_t *e) {
         const auto &view=*static_cast<AggregateClockView *>(lv_event_get_user_data(e));
@@ -219,10 +219,10 @@ void aggregate_clock_view_build(lv_obj_t *root,AggregateClockView &v,lv_color_t 
     },LV_EVENT_DRAW_MAIN,&v);
     v.weather=label(root,28,254,88,17,"--");
     v.temperature=label(root,108,210,128,54,"-- C",&lv_font_montserrat_48);
-    v.range=label(root,26,274,208,17,"最高 -- C  最低 -- C",&zh_font_16);
+    v.range=label(root,26,274,208,17,"Макс -- C  Мин -- C",&zh_font_16);
     v.day=label(root,251,176,74,56,"--",&lv_font_montserrat_48);
     lv_obj_set_style_text_align(v.day,LV_TEXT_ALIGN_CENTER,0);
-    v.month=label(root,325,178,54,26,"--月",&zh_flip_lunar_22);
+    v.month=label(root,325,178,54,26,"--",&zh_flip_lunar_22);
     v.lunar=label(root,325,204,54,27,"--",&zh_flip_lunar_22);
     lv_obj_set_style_text_align(v.month,LV_TEXT_ALIGN_CENTER,0);
     lv_obj_set_style_text_align(v.lunar,LV_TEXT_ALIGN_CENTER,0);

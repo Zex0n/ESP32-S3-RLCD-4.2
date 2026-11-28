@@ -24,6 +24,8 @@ Saved Wi-Fi credentials alone are not a complete weather configuration. Use your
 | Short KEY press | Open settings | Move selection |
 | Hold KEY | Follow the current screen prompt | Back one level, then back to the work page |
 
+Holding BOOT on the Xiaozhi AI page activates the assistant like the wake word (push-to-talk).
+
 Settings close after about 30 seconds of inactivity. Sorting actions restart this timer. During an alarm or focus-completion sound, either button stops the sound and consumes that press.
 
 The battery icon is an estimate. Blinking indicates inferred charging, not USB presence. The Wi-Fi icon means the radio is on, not necessarily that internet access works. The speaker and alarm icons indicate enabled reminders and a one-shot alarm.

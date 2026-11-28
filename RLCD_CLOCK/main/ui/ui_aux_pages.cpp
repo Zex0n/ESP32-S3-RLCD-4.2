@@ -30,7 +30,7 @@ constexpr int kNetworkDiagPublicIpY = 112;
 constexpr int kNetworkDiagGridStartY = 142;
 constexpr int kNetworkDiagGridRowGap = 28;
 constexpr int kNetworkDiagGridColGap = 174;
-constexpr int kNetworkDiagGridW = 160;
+constexpr int kNetworkDiagGridW = 170;
 constexpr size_t kNetworkDiagSummaryTextSize = 64;
 constexpr int kAuxPageTitleX = 24;
 constexpr int kAuxPageTitleY = 18;
@@ -64,27 +64,27 @@ EXT_RAM_BSS_ATTR lv_obj_t *s_network_diag_labels[kNetworkDiagLineCount];
 lv_obj_t *s_network_diag_summary_label;
 lv_obj_t *s_network_diag_hint_label;
 EXT_RAM_BSS_ATTR NetworkDiagnosticsSnapshot s_network_diag_render_snapshot;
-constexpr const char *kNetworkDiagTitle = "网络检测";
-constexpr const char *kNetworkDiagSummaryReady = "准备检测...";
-constexpr const char *kNetworkDiagSummaryRunning = "检测中...";
-constexpr const char *kNetworkDiagSummaryDone = "检测完成";
-constexpr const char *kNetworkDiagSummaryIdle = "等待开始";
+constexpr const char *kNetworkDiagTitle = "Диагностика сети";
+constexpr const char *kNetworkDiagSummaryReady = "Подготовка...";
+constexpr const char *kNetworkDiagSummaryRunning = "Проверка...";
+constexpr const char *kNetworkDiagSummaryDone = "Готово";
+constexpr const char *kNetworkDiagSummaryIdle = "Ожидание старта";
 constexpr const char *kNetworkDiagLinePlaceholder = "--";
-constexpr const char *kNetworkDiagHintIdle = "Hold KEY to return";
-constexpr const char *kNetworkDiagHintRunning = "Checking... Hold KEY to return";
+constexpr const char *kNetworkDiagHintIdle = "Долгое KEY — назад";
+constexpr const char *kNetworkDiagHintRunning = "Проверка... Долгое KEY — назад";
 constexpr size_t kInfoTimeTextSize = 32;
 constexpr size_t kInfoLineTextSize = 96;
-constexpr const char *kInfoLastNtpFormat = "Last NTP: %s";
+constexpr const char *kInfoLastNtpFormat = "Последний NTP: %s";
 constexpr const char *kInfoWifiFormat = "WiFi: %s";
-constexpr const char *kInfoLastWeatherFormat = "Last Weather: %s";
-constexpr const char *kInfoBatteryFullFormat = "Battery: %d%%  %.2fV \\ %s";
-constexpr const char *kInfoBatteryPercentOnlyFormat = "Battery: %d%%  -- \\ %s";
-constexpr const char *kInfoBatteryPlaceholder = "Battery: --  -- \\ --";
-constexpr const char *kInfoVersionFormat = "Version: %s / %s";
-constexpr const char *kInfoSourceFormat = "Source: %s";
+constexpr const char *kInfoLastWeatherFormat = "Последняя погода: %s";
+constexpr const char *kInfoBatteryFullFormat = "Батарея: %d%%  %.2fV \\ %s";
+constexpr const char *kInfoBatteryPercentOnlyFormat = "Батарея: %d%%  -- \\ %s";
+constexpr const char *kInfoBatteryPlaceholder = "Батарея: --  -- \\ --";
+constexpr const char *kInfoVersionFormat = "Версия: %s / %s";
+constexpr const char *kInfoSourceFormat = "%s";
 constexpr const char *kProjectSourceUrl = "github.com/wickenzh/ESP32-S3-RLCD-4.2";
 constexpr const char *kInfoLinePlaceholder = "--";
-constexpr const char *kInfoReturnHintText = "Hold KEY to return";
+constexpr const char *kInfoReturnHintText = "Долгое KEY — назад";
 constexpr int kInfoTextX = 30;
 constexpr int kInfoTextW = 340;
 constexpr int kInfoSourceTextX = 0;
@@ -223,7 +223,7 @@ void build_boot_info_page()
     lv_obj_add_flag(screen, LV_OBJ_FLAG_HIDDEN);
 
     make_centered_label_with_font(screen, kAuxPageTitleX, kAuxPageTitleY, kAuxPageTitleW, kInfoPageTitleH,
-                                  "SYSTEM INFO", &lv_font_montserrat_16, "system info title create failed");
+                                  "О СИСТЕМЕ", &zh_font_16, "system info title create failed");
     make_black_bar(screen, kAuxPageLineX, kInfoPageTopLineY, kAuxPageLineW, kInfoPageTopLineH);
     for (size_t i = 0; i < kInfoLabelCount; ++i) {
         const bool source_line = i == kInfoSourceLabelIndex;
@@ -233,7 +233,7 @@ void build_boot_info_page()
                                                 source_line ? kInfoSourceTextW : kInfoTextW,
                                                 source_line ? 18 : 24,
                                                 kInfoLinePlaceholder,
-                                                source_line ? &lv_font_montserrat_12 : &lv_font_montserrat_14);
+                                                &zh_font_16);
         if (source_line) {
             (void)center_align_label(s_info_labels[i]);
         }
@@ -241,7 +241,7 @@ void build_boot_info_page()
     make_black_bar(screen, kAuxPageLineX, kInfoPageBottomLineY, kAuxPageLineW, kInfoPageBottomLineH);
     make_centered_label_with_font(screen, kInfoReturnHintX, kInfoReturnHintY,
                                   kInfoReturnHintW, kInfoReturnHintH, kInfoReturnHintText,
-                                  &lv_font_montserrat_14, "system info return label create failed");
+                                  &zh_font_16, "system info return label create failed");
 }
 
 bool update_boot_info_page()

@@ -3,7 +3,7 @@
 
 #include "xiaozhi_ai.h"
 
-inline constexpr const char *kXiaozhiDefaultStatus = "小智准备中";
+inline constexpr const char *kXiaozhiDefaultStatus = "Подготовка Сяочжи";
 
 bool xiaozhi_snapshot_state_init();
 void xiaozhi_snapshot_state_deinit();

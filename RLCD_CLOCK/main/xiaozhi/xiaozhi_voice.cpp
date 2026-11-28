@@ -668,6 +668,13 @@ bool xiaozhi_voice_take_wake_word()
     return s_detected.exchange(false);
 }
 
+void xiaozhi_voice_request_activation()
+{
+    // Mirrors a WakeNet detection so the AI task consumes the request through
+    // the same wake-word path, including wake interrupts during playback.
+    s_detected.store(true, std::memory_order_release);
+}
+
 bool xiaozhi_voice_is_listening()
 {
     return s_running.load();

@@ -21,7 +21,7 @@ std::atomic<TickType_t> s_settings_primary_exit_block_until{0};
 
 constexpr uint32_t kSettingsPrimaryExitBlockMs = 800;
 constexpr uint32_t kSettingsOrderExitFeedbackMs = 2500;
-constexpr const char *kSettingsOrderExitSavedFeedback = "页面顺序已保存";
+constexpr const char *kSettingsOrderExitSavedFeedback = "Порядок сохранён";
 
 constexpr int clamp_selection_to_count(int selected, int count)
 {

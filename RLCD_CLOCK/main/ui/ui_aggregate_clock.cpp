@@ -76,7 +76,7 @@ bool update_aggregate_clock_page(const struct tm &local) {
     const int date_key=valid_time?(local.tm_year*400+local.tm_yday):-1;
     if(!valid_time && s_date_key!=-1) {
         changed |= aggregate_clock_set_text(s_view.day,"--");
-        changed |= aggregate_clock_set_text(s_view.month,"--月");
+        changed |= aggregate_clock_set_text(s_view.month,"--");
         changed |= aggregate_clock_set_text(s_view.lunar,"--");
         s_date_key=-1; s_weather_valid=false;
     }
@@ -111,7 +111,7 @@ bool update_aggregate_clock_page(const struct tm &local) {
     if(!s_weather_valid || weather_version!=s_weather_version) {
         WeatherData weather={}; WeatherForecastData forecast={};
         if(get_weather_full_snapshot(&weather,nullptr,&forecast,nullptr)) {
-            char temp[24]="-- C",range[64]="最高 -- C  最低 -- C";
+            char temp[24]="-- C",range[64]="Макс -- C  Мин -- C";
             if(weather.temp[0]) std::snprintf(temp,sizeof(temp),"%s C",weather.temp);
             lv_obj_set_style_text_font(s_view.temperature,
                                       std::strlen(temp)>5?&lv_font_montserrat_24:&lv_font_montserrat_48,0);
@@ -120,10 +120,10 @@ bool update_aggregate_clock_page(const struct tm &local) {
             for(int i=0;i<forecast.count && i<kWeatherForecastDays;++i) {
                 const auto &day=forecast.days[i];
                 if(day.valid && std::strcmp(day.date,today)==0) {
-                    std::snprintf(range,sizeof(range),"最高 %s C  最低 %s C",day.temp_max,day.temp_min); break;
+                    std::snprintf(range,sizeof(range),"Макс %s C  Мин %s C",day.temp_max,day.temp_min); break;
                 }
             }
-            changed |= aggregate_clock_set_text(s_view.city,weather.city[0]?weather.city:"等待数据");
+            changed |= aggregate_clock_set_text(s_view.city,weather.city[0]?weather.city:"Ожидание");
             changed |= aggregate_clock_set_text(s_view.weather,weather.text[0]?weather.text:"--");
             changed |= aggregate_clock_set_text(s_view.temperature,temp);
             changed |= aggregate_clock_set_text(s_view.icon,weather_icon_text(weather.icon).c_str());

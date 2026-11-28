@@ -17,7 +17,7 @@ constexpr int kWeekdayCount = 7;
 constexpr const char *kClockDateFormat = "%04d/%02d/%02d / %s";
 constexpr const char *kClockDatePlaceholder = "--";
 constexpr const char *kWeekdayNames[kWeekdayCount] = {
-    "星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六",
+    "Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб",
 };
 
 static_assert(kProgressSegmentCount > 0, "clock day progress segment count must be positive");

@@ -39,18 +39,18 @@ constexpr int kDetailY = 224;
 constexpr int kDetailW = 248;
 constexpr int kDetailH = 58;
 constexpr uint32_t kPreparingDotsIntervalMs = 400;
-constexpr const char *kBindingPrefix = "绑定 ID: ";
-constexpr const char *kPreparingStatus = "小智准备中";
+constexpr const char *kBindingPrefix = "ID привязки: ";
+constexpr const char *kPreparingStatus = "Подготовка Сяочжи";
 constexpr int kPomodoroTitleY = 8;
 constexpr int kPomodoroStateY = 44;
 constexpr int kPomodoroModeY = 76;
 constexpr int kPomodoroTextW = 112;
 constexpr int kPomodoroTextH = 24;
 constexpr int kPomodoroTitleH = 30;
-constexpr const char *kPomodoroTitle = "番茄钟";
-constexpr const char *kPomodoroRunningText = "专注中";
-constexpr const char *kPomodoroCompletedText = "已完成";
-constexpr const char *kPomodoroMinuteSecondMode = "分 / 秒";
+constexpr const char *kPomodoroTitle = "Помодоро";
+constexpr const char *kPomodoroRunningText = "Фокус";
+constexpr const char *kPomodoroCompletedText = "Готово";
+constexpr const char *kPomodoroMinuteSecondMode = "мин / сек";
 constexpr const char *kWaveCanvasCreateFailedLog = "Xiaozhi wave canvas create failed";
 constexpr const char *kPreparingDotsCanvasCreateFailedLog =
     "Xiaozhi preparing dots canvas create failed";
@@ -254,12 +254,12 @@ void build_xiaozhi_page()
                                                        kPomodoroTitleY,
                                                        kPomodoroTitleH,
                                                        kPomodoroTitle,
-                                                       &zh_pomodoro_title_24);
+                                                       &zh_font_16);
     s_pomodoro_title_bold_label = make_pomodoro_card_label(s_clock_cards[0],
                                                             kPomodoroTitleY,
                                                             kPomodoroTitleH,
                                                             kPomodoroTitle,
-                                                            &zh_pomodoro_title_24);
+                                                            &zh_font_16);
     if (s_pomodoro_title_bold_label) {
         lv_obj_set_x(s_pomodoro_title_bold_label, 1);
     }

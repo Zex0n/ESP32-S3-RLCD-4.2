@@ -9,6 +9,7 @@
 #include "lvgl_bsp.h"
 #include "ui_bitmap.h"
 #include "ui_canvas_primitives.h"
+#include "ui_fonts.h"
 #include "ui_object_refs.h"
 #include "ui_page_state.h"
 #include "ui_widgets.h"
@@ -36,8 +37,8 @@ constexpr int kBootDetailH = 22;
 constexpr int kBootAnimCanvasX = 144;
 constexpr int kBootAnimCanvasY = 100;
 constexpr const char *kBootTitleText = "RLCD Weather Clock";
-constexpr const char *kBootInitialStatusText = "Starting...";
-constexpr const char *kBootInitialDetailText = "Preparing system";
+constexpr const char *kBootInitialStatusText = "Запуск...";
+constexpr const char *kBootInitialDetailText = "Подготовка системы";
 #define BOOT_ANIM_DONE_EVENT_SKIPPED_LOG "boot anim done event skipped: app events unavailable"
 #define BOOT_ANIM_CANVAS_CREATE_FAILED_LOG "boot anim canvas create failed"
 lv_color_t *s_boot_anim_canvas_buffer;
@@ -140,10 +141,10 @@ void show_boot_screen()
                                   kBootTitleText, &lv_font_montserrat_16, "boot title create failed");
     s_boot_status_label = make_centered_label_with_font(screen, kBootContentX, kBootStatusY, kBootContentW,
                                                         kBootStatusH, kBootInitialStatusText,
-                                                        &lv_font_montserrat_16, "boot status label create failed");
+                                                        &zh_font_16, "boot status label create failed");
     s_boot_detail_label = make_centered_label_with_font(screen, kBootContentX, kBootDetailY, kBootContentW,
                                                         kBootDetailH, kBootInitialDetailText,
-                                                        &lv_font_montserrat_14, "boot detail label create failed");
+                                                        &zh_font_16, "boot detail label create failed");
     make_centered_label_with_font(screen, kBootContentX, kBootVersionY, kBootContentW, kBootVersionH,
                                   APP_VERSION, &lv_font_montserrat_16, "boot version label create failed");
 

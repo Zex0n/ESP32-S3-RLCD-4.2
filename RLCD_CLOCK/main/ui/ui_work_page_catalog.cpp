@@ -32,21 +32,21 @@ struct WorkPageDescriptor {
 
 constexpr WorkPageDescriptor kWorkPageDescriptors[kWorkPageCount] = {
     {kWorkPageWeatherClock,
-     "天气时钟",
+     "Погода",
      kWorkPageTraitRequiresNetwork | kWorkPageTraitWeatherData},
     {kWorkPageGallery,
-     "图片时钟",
+     "Галерея",
      kWorkPageTraitRequiresNetwork | kWorkPageTraitLowRefreshIdle |
          kWorkPageTraitDailySaying},
     {kWorkPageWeatherBoard,
-     "天气看板",
+     "Метеостанция",
      kWorkPageTraitRequiresNetwork | kWorkPageTraitLowRefreshIdle |
          kWorkPageTraitWeatherData | kWorkPageTraitExtendedWeatherData},
-    {kWorkPageFlipClock, "温湿时钟", 0},
-    {kWorkPageCalendar, "日历", kWorkPageTraitLowRefreshIdle},
-    {kWorkPageHistory, "温湿历史", kWorkPageTraitLowRefreshIdle},
-    {kWorkPageXiaozhiAI, "小智AI", kWorkPageTraitRequiresNetwork},
-    {kWorkPageAggregateClock, "聚合时钟", kWorkPageTraitRequiresNetwork |
+    {kWorkPageFlipClock, "Климат-часы", 0},
+    {kWorkPageCalendar, "Календарь", kWorkPageTraitLowRefreshIdle},
+    {kWorkPageHistory, "История", kWorkPageTraitLowRefreshIdle},
+    {kWorkPageXiaozhiAI, "Сяочжи AI", kWorkPageTraitRequiresNetwork},
+    {kWorkPageAggregateClock, "Сводка", kWorkPageTraitRequiresNetwork |
          kWorkPageTraitWeatherData | kWorkPageTraitExtendedWeatherData},
 };
 
@@ -71,7 +71,7 @@ uint8_t s_work_page_order[kWorkPageCount] = {
     kWorkPageXiaozhiAI,
     kWorkPageAggregateClock,
 };
-constexpr const char *kUnknownWorkPageName = "未知页面";
+constexpr const char *kUnknownWorkPageName = "Неизвестно";
 
 constexpr uint8_t work_page_mask(int page)
 {
