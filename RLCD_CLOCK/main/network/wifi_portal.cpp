@@ -6,6 +6,7 @@
 
 #include "app_constexpr.h"
 #include "app_text_format.h"
+#include "device_web_server.h"
 #include "network_config.h"
 #include "network_credentials_state.h"
 #include "network_credentials_state_internal.h"
@@ -164,6 +165,7 @@ enum class WifiRadioStopAttempt {
 #define WIFI_START_FAILED_FORMAT "wifi start failed: %s"
 #define WIFI_STOP_SKIPPED_OTA_LOG "wifi stop skipped during OTA"
 #define WIFI_STOP_SKIPPED_XIAOZHI_LOG "Wi-Fi stop skipped: Xiaozhi AI page is active"
+#define WIFI_STOP_SKIPPED_DEVICE_WEB_LOG "Wi-Fi stop skipped: device web server keepalive is active"
 #define WIFI_DISCONNECT_DURING_STOP_FAILED_FORMAT "wifi disconnect during stop failed: %s"
 #define WIFI_STOP_FAILED_FORMAT "wifi stop failed: %s"
 #define WIFI_STOP_DEFERRED_OWNER_FORMAT \
@@ -793,6 +795,8 @@ static bool configure_running_wifi_radio(bool enable_setup_portal,
             (void)disconnect_station_and_clear_state();
         }
         if (!setup_portal_active_load()) {
+            // The LAN device page and the setup portal share port 80.
+            device_web_server_stop();
             if (!start_http_server()) {
                 rollback_running_setup_transition(previous_mode,
                                                   entering_setup_portal);
@@ -854,6 +858,8 @@ static bool start_stopped_wifi_radio(bool enable_setup_portal,
     }
     configure_wifi_power_save(enable_setup_portal);
     if (enable_setup_portal) {
+        // The LAN device page and the setup portal share port 80.
+        device_web_server_stop();
         if (!start_http_server()) {
             // The driver is already running even though the portal could not
             // start. Publish that ownership before using the common forced-stop
@@ -1030,6 +1036,10 @@ static bool stop_wifi_radio_internal(WifiRadioStopAttempt attempt)
         ESP_LOGI(TAG, WIFI_STOP_SKIPPED_XIAOZHI_LOG);
         return false;
     }
+    if (device_web_server_keepalive_active() && !force_setup_portal) {
+        ESP_LOGI(TAG, WIFI_STOP_SKIPPED_DEVICE_WEB_LOG);
+        return false;
+    }
     if (setup_portal_active_load() && !force_setup_portal) {
         return false;
     }
@@ -1055,6 +1065,7 @@ static bool stop_wifi_radio_internal(WifiRadioStopAttempt attempt)
     // the portal teardown and esp_wifi_stop() sequence is already in flight.
     s_wifi_stop_requested.store(true, std::memory_order_release);
     const bool portal_stopped = stop_http_server();
+    device_web_server_stop();
     wifi_mode_t mode = WIFI_MODE_NULL;
     esp_err_t err = esp_wifi_get_mode(&mode);
     if (err != ESP_OK && err != ESP_ERR_WIFI_NOT_STARTED) {
@@ -1204,6 +1215,7 @@ WifiRadioIdleStopResult service_wifi_radio_stop_when_idle()
     int ota_state = ota_runtime_state_load();
     policy.ota_active = ota_state == kOtaChecking || ota_state == kOtaUpdating;
     policy.xiaozhi_keepalive_active = xiaozhi_ai_network_keepalive_active();
+    policy.web_server_keepalive_active = device_web_server_keepalive_active();
     policy.network_lock_active = network_awake_lock_active();
     if (!wifi_idle_stop_allowed(policy)) {
         return WifiRadioIdleStopResult::kDeferred;
@@ -1241,6 +1253,7 @@ static void wifi_event_handler(void *,
         record_wifi_connection_success();
         format_sta_ip_or_clear(&event->ip_info.ip);
         set_wifi_connected_event(true);
+        device_web_server_on_sta_ip_ready();
         notify_ui_task();
     } else if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_AP_STACONNECTED) {
         wifi_portal_ap_channel_transition_end();
@@ -1262,6 +1275,7 @@ static void wifi_event_handler(void *,
 
 void init_wifi()
 {
+    (void)device_web_server_init();
     if (!s_wifi_lifecycle_mutex.handle() &&
         !s_wifi_lifecycle_mutex.init()) {
         ESP_LOGW(TAG, "%s", WIFI_LIFECYCLE_MUTEX_UNAVAILABLE_LOG);

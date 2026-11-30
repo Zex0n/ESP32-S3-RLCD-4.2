@@ -21,6 +21,10 @@ int main()
     assert(!wifi_idle_stop_allowed(input));
     input.xiaozhi_keepalive_active = false;
 
+    input.web_server_keepalive_active = true;
+    assert(!wifi_idle_stop_allowed(input));
+    input.web_server_keepalive_active = false;
+
     input.setup_portal_active = true;
     assert(!wifi_idle_stop_allowed(input));
     input.setup_portal_active = false;

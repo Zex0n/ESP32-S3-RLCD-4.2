@@ -8,6 +8,7 @@
 #include "chime_runtime_state.h"
 #include "daily_saying_state.h"
 #include "daily_saying_service.h"
+#include "device_web_server.h"
 #include "ota_runtime_state.h"
 #include "runtime_health.h"
 
@@ -652,6 +653,9 @@ void network_sync_task(void *)
             continue;
         }
         sync_runtime.setup_portal_stop_retry_failures = 0;
+        // Service after portal stop handling so the LAN page never owns port 80
+        // while the setup portal is starting in this same iteration.
+        service_device_web_server();
         NetworkSyncRequestSnapshot requests = snapshot_network_sync_requests();
         const NetworkSyncAvailability runtime =
             capture_network_runtime_availability();

@@ -107,6 +107,7 @@ idf_component_register(
         "network/provisioning_form_fields.cpp"
         "network/manual_time_parser.cpp"
         "network/captive_dns_packet.cpp"
+        "network/device_web_server.cpp"
         "network/wifi_radio_state.cpp"
         "network/wifi_portal_state.cpp"
         "network/setup_portal_control.cpp"
