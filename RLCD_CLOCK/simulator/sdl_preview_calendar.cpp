@@ -10,6 +10,7 @@
 #include "ui_calendar_layout.h"
 
 LV_FONT_DECLARE(zh_font_16);
+LV_FONT_DECLARE(zh_calendar_11);
 
 namespace {
 using sdl_preview_widgets::canvas_fill_rect;
@@ -95,13 +96,14 @@ void draw_preview_calendar_text(lv_obj_t *canvas,
                                 int y,
                                 int w,
                                 const lv_font_t *font,
-                                lv_color_t color)
+                                lv_color_t color,
+                                lv_text_align_t align = LV_TEXT_ALIGN_CENTER)
 {
     lv_draw_label_dsc_t dsc;
     lv_draw_label_dsc_init(&dsc);
     dsc.color = color;
     dsc.font = font;
-    dsc.align = LV_TEXT_ALIGN_CENTER;
+    dsc.align = align;
     lv_canvas_draw_text(canvas, x, y, w, &dsc, text);
 }
 } // namespace
@@ -126,10 +128,18 @@ void build_calendar_preview_body(lv_obj_t *screen, const struct tm *local)
     lv_canvas_fill_bg(calendar, lv_color_white(), LV_OPA_COVER);
 
     static constexpr const char *kLunarPreview[] = {
-        "初一", "初二", "初三", "清明", "初五", "初六", "初七", "初八",
-        "初九", "初十", "十一", "十二", "十三", "十四", "十五", "十六",
-        "十七", "十八", "十九", "二十", "廿一", "廿二", "廿三", "廿四",
-        "廿五", "廿六", "廿七", "廿八", "廿九", "三十", "初一",
+        "М1", "Л2", "Л3", "Л4", "Л5", "Л6", "Л7", "Л8",
+        "Л9", "Л10", "Л11", "Л12", "Л13", "Л14", "Л15", "Л16",
+        "Л17", "Л18", "Л19", "Л20", "Л21", "Л22", "Л23", "Л24",
+        "Л25", "Л26", "Л27", "Л28", "Л29", "Л30", "М1",
+    };
+    struct PreviewEvent {
+        int day;
+        const char *name;
+    };
+    static constexpr PreviewEvent kEventPreview[] = {
+        {4, "Чистая ясность"},
+        {19, "Хлебные дожди"},
     };
     canvas_fill_rect(calendar,
                      kGridX,
@@ -191,13 +201,55 @@ void build_calendar_preview_body(lv_obj_t *screen, const struct tm *local)
                                    kCellWidth - kDayTextWidthInset,
                                    &lv_font_montserrat_16,
                                    text_color);
-        draw_preview_calendar_text(calendar,
-                                   kLunarPreview[(day - 1) % array_count(kLunarPreview)],
-                                   x + kDayTextXInset,
-                                   y + kSubTextY,
-                                   kCellWidth - kDayTextWidthInset,
-                                   &zh_font_16,
+        const PreviewEvent *event = nullptr;
+        for (const auto &candidate : kEventPreview) {
+            if (candidate.day == day) {
+                event = &candidate;
+                break;
+            }
+        }
+        if (event) {
+            canvas_fill_round_rect(calendar,
+                                   x + kCellWidth - kEventCircleRightInset -
+                                       kEventCircleSize,
+                                   y + kEventCircleY,
+                                   kEventCircleSize,
+                                   kEventCircleSize,
+                                   kEventCircleSize / 2,
                                    text_color);
+        } else {
+            draw_preview_calendar_text(calendar,
+                                       kLunarPreview[(day - 1) % array_count(kLunarPreview)],
+                                       x,
+                                       y + kSupTextY,
+                                       kCellWidth - kSupTextRightInset,
+                                       &zh_calendar_11,
+                                       text_color,
+                                       LV_TEXT_ALIGN_RIGHT);
+        }
+    }
+
+    for (int dot_x = kGridX; dot_x < kCanvasWidth; dot_x += kDottedFillXStep) {
+        lv_canvas_set_px_color(calendar, dot_x, kLegendSeparatorY, lv_color_black());
+    }
+    for (size_t i = 0; i < array_count(kEventPreview); ++i) {
+        int base_x = kGridX + (int)(i / kLegendMaxRows) * kLegendColumnWidth;
+        int line_y = kLegendY + (int)(i % kLegendMaxRows) * kLegendLineHeight;
+        canvas_fill_round_rect(calendar,
+                               base_x + kLegendCircleX,
+                               line_y + kLegendCircleY,
+                               kEventCircleSize,
+                               kEventCircleSize,
+                               kEventCircleSize / 2,
+                               lv_color_black());
+        draw_preview_calendar_text(calendar,
+                                   kEventPreview[i].name,
+                                   base_x + kLegendTextX,
+                                   line_y,
+                                   kLegendColumnWidth - kLegendTextX - kLegendTextRightInset,
+                                   &zh_calendar_11,
+                                   lv_color_black(),
+                                   LV_TEXT_ALIGN_LEFT);
     }
     lv_obj_invalidate(calendar);
 }

@@ -64,6 +64,7 @@ add_executable(weather_clock_sdl
     "../main/assets/boot_anim.c"
     "../main/assets/qweather_icons_36.c"
     "../main/assets/zh_font_16.c"
+    "../main/assets/zh_calendar_11.c"
     "../main/assets/zh_flip_lunar_22.c"
     "../main/assets/aggregate_numeric_20.c"
     "../main/assets/zh_pomodoro_title_24.c")

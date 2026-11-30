@@ -214,6 +214,7 @@ idf_component_register(
         "assets/boot_anim.c"
         "assets/qweather_icons_36.c"
         "assets/zh_font_16.c"
+        "assets/zh_calendar_11.c"
         "assets/zh_flip_lunar_22.c"
         "assets/aggregate_numeric_20.c"
         "assets/zh_pomodoro_title_24.c"

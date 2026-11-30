@@ -18,6 +18,8 @@
 
 #include <esp_log.h>
 
+#include <stdio.h>
+
 #define CALENDAR_CANVAS_CREATE_FAILED_LOG "calendar canvas create failed"
 #define CALENDAR_LAYOUT_INVALID_LOG "calendar layout invalid"
 
@@ -170,6 +172,37 @@ static void draw_calendar_weekday_header(lv_img_dsc_t *image)
     }
 }
 
+static void calendar_day_info_for_day(const struct tm &local,
+                                      int day,
+                                      CalendarDayInfo *info)
+{
+    struct tm day_tm = local;
+    day_tm.tm_mday = day;
+    day_tm.tm_hour = 12;
+    day_tm.tm_min = 0;
+    day_tm.tm_sec = 0;
+    mktime(&day_tm);
+    calendar_day_info(day_tm, info);
+}
+
+static void format_calendar_sup_text(char *out,
+                                     size_t out_len,
+                                     const CalendarDayInfo &info)
+{
+    if (!out || out_len == 0) {
+        return;
+    }
+    if (info.lunar_day == 1 && info.lunar_month >= 1 && info.lunar_month <= 12) {
+        snprintf(out, out_len, "%sМ%d", info.lunar_leap ? "В" : "", info.lunar_month);
+        return;
+    }
+    if (info.lunar_day >= 1 && info.lunar_day <= 30) {
+        snprintf(out, out_len, "Л%d", info.lunar_day);
+        return;
+    }
+    out[0] = '\0';
+}
+
 static void draw_calendar_day_cell(const struct tm &local,
                                    const CalendarMonthLayout &layout,
                                    lv_img_dsc_t *image,
@@ -183,6 +216,7 @@ static void draw_calendar_day_cell(const struct tm &local,
     int x = kGridX + col * kCellWidth;
     int y = kCellY + display_row * kCellHeight;
     bool is_today = day == local.tm_mday;
+    lv_color_t text_color = is_today ? lv_color_white() : lv_color_black();
 
     if (is_today) {
         canvas_fill_round_rect_safe(image,
@@ -205,26 +239,101 @@ static void draw_calendar_day_cell(const struct tm &local,
                        kCellWidth - kDayTextWidthInset,
                        kDayTextHeight,
                        &lv_font_montserrat_16,
-                       is_today ? lv_color_white() : lv_color_black(),
+                       text_color,
                        LV_TEXT_ALIGN_CENTER);
 
-    struct tm day_tm = local;
-    day_tm.tm_mday = day;
-    day_tm.tm_hour = 12;
-    day_tm.tm_min = 0;
-    day_tm.tm_sec = 0;
-    mktime(&day_tm);
     CalendarDayInfo info;
-    calendar_day_info(day_tm, &info);
-    draw_calendar_text(s_calendar_canvas,
-                       info.subtext,
-                       x + kDayTextXInset,
-                       y + kSubTextY,
-                       kCellWidth - kDayTextWidthInset,
-                       kSubTextHeight,
-                       &zh_font_16,
-                       is_today ? lv_color_white() : lv_color_black(),
-                       LV_TEXT_ALIGN_CENTER);
+    calendar_day_info_for_day(local, day, &info);
+    if (calendar_festival(info) || calendar_solar_term(info)) {
+        canvas_fill_round_rect_safe(image,
+                                    kCanvasWidth,
+                                    kCanvasHeight,
+                                    x + kCellWidth - kEventCircleRightInset -
+                                        kEventCircleSize,
+                                    y + kEventCircleY,
+                                    kEventCircleSize,
+                                    kEventCircleSize,
+                                    kEventCircleSize / 2,
+                                    text_color);
+        return;
+    }
+    char sup_text[kSupTextSize] = {};
+    format_calendar_sup_text(sup_text, sizeof(sup_text), info);
+    if (sup_text[0]) {
+        draw_calendar_text(s_calendar_canvas,
+                           sup_text,
+                           x,
+                           y + kSupTextY,
+                           kCellWidth - kSupTextRightInset,
+                           kSupTextHeight,
+                           &zh_calendar_11,
+                           text_color,
+                           LV_TEXT_ALIGN_RIGHT);
+    }
+}
+
+static size_t collect_calendar_legend(const struct tm &local,
+                                      int days,
+                                      const char **names,
+                                      size_t capacity)
+{
+    size_t count = 0;
+    for (int day = 1; day <= days && count < capacity; ++day) {
+        CalendarDayInfo info;
+        calendar_day_info_for_day(local, day, &info);
+        const char *festival = calendar_festival(info);
+        if (festival) {
+            names[count++] = festival;
+        }
+        const char *term = calendar_solar_term(info);
+        if (term && count < capacity) {
+            names[count++] = term;
+        }
+    }
+    return count;
+}
+
+static void draw_calendar_legend(const struct tm &local,
+                                 int days,
+                                 lv_img_dsc_t *image)
+{
+    const char *names[kLegendMaxEntries] = {};
+    size_t count = collect_calendar_legend(local, days, names, kLegendMaxEntries);
+    if (count == 0) {
+        return;
+    }
+    for (int dot_x = kGridX; dot_x < kCanvasWidth; dot_x += kDottedFillXStep) {
+        canvas_image_set_px_safe(image,
+                                 dot_x,
+                                 kLegendSeparatorY,
+                                 kCanvasWidth,
+                                 kCanvasHeight,
+                                 lv_color_black());
+    }
+    for (size_t i = 0; i < count; ++i) {
+        int legend_col = (int)(i / kLegendMaxRows);
+        int legend_row = (int)(i % kLegendMaxRows);
+        int base_x = kGridX + legend_col * kLegendColumnWidth;
+        int line_y = kLegendY + legend_row * kLegendLineHeight;
+        canvas_fill_round_rect_safe(image,
+                                    kCanvasWidth,
+                                    kCanvasHeight,
+                                    base_x + kLegendCircleX,
+                                    line_y + kLegendCircleY,
+                                    kEventCircleSize,
+                                    kEventCircleSize,
+                                    kEventCircleSize / 2,
+                                    lv_color_black());
+        draw_calendar_text(s_calendar_canvas,
+                           names[i],
+                           base_x + kLegendTextX,
+                           line_y,
+                           kLegendColumnWidth - kLegendTextX - kLegendTextRightInset,
+                           kSupTextHeight,
+                           &zh_calendar_11,
+                           lv_color_black(),
+                           LV_TEXT_ALIGN_LEFT);
+    }
 }
 
 static void draw_calendar_grid(const struct tm &local)
@@ -250,6 +359,7 @@ static void draw_calendar_grid(const struct tm &local)
     for (int day = 1; day <= days; ++day) {
         draw_calendar_day_cell(local, layout, image, day);
     }
+    draw_calendar_legend(local, days, image);
     lv_obj_invalidate(s_calendar_canvas);
 }
 

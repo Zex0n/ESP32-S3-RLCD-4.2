@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <time.h>
 
-constexpr size_t kCalendarLunarSubtextSize = 32;
+constexpr size_t kCalendarLunarSubtextSize = 64;
 
 struct CalendarDayInfo {
     int year = 0;
@@ -18,6 +18,7 @@ struct CalendarDayInfo {
 };
 
 bool calendar_day_info(const struct tm &local, CalendarDayInfo *info);
+const char *calendar_festival(const CalendarDayInfo &info);
 const char *calendar_lunar_day_text(const CalendarDayInfo &info);
 const char *calendar_lunar_month_text(const CalendarDayInfo &info);
 const char *calendar_solar_term(const CalendarDayInfo &info);

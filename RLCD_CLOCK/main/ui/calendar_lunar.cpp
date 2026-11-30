@@ -60,10 +60,14 @@ static const char *const kLunarMonthNames[] = {
 };
 
 static const char *const kSolarTermNames[] = {
-    "Сяохань", "Дахань", "Личунь", "Юйшуй", "Цзинчжэ", "Чуньфэнь",
-    "Цинмин", "Гуюй", "Лися", "Сяомань", "Манчжун", "Сячжи",
-    "Сяошу", "Дашу", "Лицю", "Чушу", "Байлу", "Цюфэнь",
-    "Ханьлу", "Шуанцзян", "Лидун", "Сяосюэ", "Дасюэ", "Дунчжи",
+    "Малый холод", "Большой холод", "Начало весны", "Дожди",
+    "Пробуждение насекомых", "Весеннее равноденствие",
+    "Чистая ясность", "Хлебные дожди", "Начало лета", "Малое изобилие",
+    "Колошение хлебов", "Летнее солнцестояние",
+    "Малая жара", "Большая жара", "Начало осени", "Конец жары",
+    "Белые росы", "Осеннее равноденствие",
+    "Холодные росы", "Выпадение инея", "Начало зимы", "Малый снег",
+    "Большой снег", "Зимнее солнцестояние",
 };
 
 static constexpr int kFirstGregorianMonth = 1;
@@ -126,13 +130,13 @@ static const CalendarFestivalRule kGregorianFestivals[] = {
 };
 
 static const CalendarFestivalRule kLunarFestivals[] = {
-    {1, 1, "Чуньцзе"},
-    {1, 15, "Юаньсяо"},
-    {5, 5, "Дуаньу"},
-    {7, 7, "Циси"},
-    {8, 15, "Чжунцю"},
-    {9, 9, "Чунъян"},
-    {12, 8, "Лаба"},
+    {1, 1, "Праздник весны"},
+    {1, 15, "Праздник фонарей"},
+    {5, 5, "Праздник драконьих лодок"},
+    {7, 7, "Двойная семёрка"},
+    {8, 15, "Праздник луны"},
+    {9, 9, "Двойная девятка"},
+    {12, 8, "Праздник Лаба"},
 };
 static_assert(array_count(kLunarYears) > 0, "lunar year table must not be empty");
 static_assert(kLunarYears[0].year <= kMinValidYear &&
@@ -324,6 +328,15 @@ static const char *solar_term(int year, int month, int day)
         }
     }
     return nullptr;
+}
+
+const char *calendar_festival(const CalendarDayInfo &info)
+{
+    const char *text = gregorian_festival(info.month, info.day);
+    if (!text && !info.lunar_leap) {
+        text = lunar_festival(info.lunar_month, info.lunar_day);
+    }
+    return text;
 }
 
 const char *calendar_lunar_day_text(const CalendarDayInfo &info)
