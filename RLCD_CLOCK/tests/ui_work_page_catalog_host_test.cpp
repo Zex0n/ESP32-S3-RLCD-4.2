@@ -12,9 +12,9 @@
 
 namespace {
 
-constexpr uint8_t page_bit(int page)
+constexpr uint16_t page_bit(int page)
 {
-    return static_cast<uint8_t>(1U << page);
+    return static_cast<uint16_t>(1U << page);
 }
 
 void expect_default_order()
@@ -28,6 +28,7 @@ void expect_default_order()
         kWorkPageHistory,
         kWorkPageXiaozhiAI,
         kWorkPageAggregateClock,
+        kWorkPageAiImage,
     };
     uint8_t actual[kWorkPageCount] = {};
     assert(work_page_order_copy(actual, sizeof(actual)));
@@ -45,6 +46,7 @@ void expect_order_policy_boundaries()
         kWorkPageHistory,
         kWorkPageXiaozhiAI,
         kWorkPageAggregateClock,
+        kWorkPageAiImage,
     };
     assert(!work_page_order_policy::order_is_valid(nullptr, kWorkPageCount));
     assert(!work_page_order_policy::order_is_valid(default_order,
@@ -78,10 +80,11 @@ void expect_order_policy_boundaries()
         kWorkPageGallery,
         kWorkPageWeatherClock,
         kWorkPageAggregateClock,
+        kWorkPageAiImage,
     };
-    const uint8_t enabled = page_bit(kWorkPageXiaozhiAI) |
-                            page_bit(kWorkPageHistory) |
-                            page_bit(kWorkPageCalendar);
+    const uint16_t enabled = page_bit(kWorkPageXiaozhiAI) |
+                             page_bit(kWorkPageHistory) |
+                             page_bit(kWorkPageCalendar);
     assert(work_page_order_policy::normalize(xiaozhi_first,
                                               sizeof(xiaozhi_first),
                                               enabled,
@@ -115,7 +118,7 @@ void expect_order_policy_boundaries()
     assert(work_page_order_policy::swap_entries_preserving_home(
         swap_candidate,
         sizeof(swap_candidate),
-        static_cast<uint8_t>((1U << kWorkPageCount) - 1U),
+        static_cast<uint16_t>((1U << kWorkPageCount) - 1U),
         0,
         1));
     assert(swap_candidate[0] == kWorkPageGallery);
@@ -129,6 +132,7 @@ void expect_order_policy_boundaries()
         kWorkPageHistory,
         kWorkPageXiaozhiAI,
         kWorkPageAggregateClock,
+        kWorkPageAiImage,
     };
     memcpy(swap_candidate, preserved_candidate, sizeof(swap_candidate));
     assert(!work_page_order_policy::swap_entries_preserving_home(
@@ -161,7 +165,7 @@ int main()
     assert(work_page_catalog_init());
     reset_work_page_order();
     expect_default_order();
-    work_page_enabled_mask_store(static_cast<uint8_t>((1U << kWorkPageCount) - 1U));
+    work_page_enabled_mask_store(static_cast<uint16_t>((1U << kWorkPageCount) - 1U));
     uint8_t swapped_order[kWorkPageCount] = {};
     assert(work_page_order_swapped_copy_preserving_home(
         0, 1, swapped_order, sizeof(swapped_order)));
@@ -176,7 +180,7 @@ int main()
         "Климат-часы",
         "Календарь",
         "История",
-        "Сяочжи AI", "Сводка",
+        "Сяочжи AI", "Сводка", "AI-картинка",
     };
     const WorkPageDataRequirements expected_data[kWorkPageCount] = {
         {true, false, false},
@@ -187,6 +191,7 @@ int main()
         {false, false, false},
         {false, false, false},
         {true, true, false},
+        {false, false, false},
     };
     for (int page = 0; page < kWorkPageCount; ++page) {
         assert(strcmp(work_page_name(page), expected_names[page]) == 0);
@@ -206,6 +211,7 @@ int main()
     assert(!work_page_requires_network(kWorkPageFlipClock));
     assert(!work_page_requires_network(kWorkPageCalendar));
     assert(!work_page_requires_network(kWorkPageHistory));
+    assert(!work_page_requires_network(kWorkPageAiImage));
     assert(!work_page_requires_network(-1));
 
     assert(!work_page_uses_low_refresh_idle(kWorkPageWeatherClock));
@@ -215,12 +221,13 @@ int main()
     assert(work_page_uses_low_refresh_idle(kWorkPageCalendar));
     assert(work_page_uses_low_refresh_idle(kWorkPageHistory));
     assert(!work_page_uses_low_refresh_idle(kWorkPageXiaozhiAI));
+    assert(work_page_uses_low_refresh_idle(kWorkPageAiImage));
     assert(!work_page_uses_low_refresh_idle(-1));
     assert(!work_page_data_requirements(-1).weather);
     assert(!work_page_data_requirements(-1).extended_weather);
     assert(!work_page_data_requirements(-1).daily_saying);
 
-    const uint8_t all_pages = static_cast<uint8_t>((1U << kWorkPageCount) - 1U);
+    const uint16_t all_pages = static_cast<uint16_t>((1U << kWorkPageCount) - 1U);
     WorkPageDataRequirements enabled_data =
         enabled_work_page_data_requirements(all_pages);
     assert(enabled_data.weather);
@@ -248,19 +255,20 @@ int main()
     assert(!enabled_data.daily_saying);
     assert(normalize_work_page_enabled_mask(all_pages) == all_pages);
     assert(normalize_work_page_enabled_mask(0) == all_pages);
-    assert(normalize_work_page_enabled_mask(0x80) == 0x80);
+    assert(normalize_work_page_enabled_mask(0x180) == 0x180);
     assert(normalize_work_page_enabled_mask(page_bit(kWorkPageXiaozhiAI)) ==
            (page_bit(kWorkPageWeatherClock) | page_bit(kWorkPageXiaozhiAI)));
     assert(normalize_work_page_enabled_mask(page_bit(kWorkPageCalendar) |
                                             page_bit(kWorkPageXiaozhiAI)) ==
            (page_bit(kWorkPageCalendar) | page_bit(kWorkPageXiaozhiAI)));
 
-    const uint8_t local_pages = page_bit(kWorkPageFlipClock) |
-                                page_bit(kWorkPageCalendar);
+    const uint16_t local_pages = page_bit(kWorkPageFlipClock) |
+                                 page_bit(kWorkPageCalendar);
     assert(work_page_mask_for_offline_mode(work_page_enabled_mask_load()) ==
            (page_bit(kWorkPageFlipClock) |
             page_bit(kWorkPageCalendar) |
-            page_bit(kWorkPageHistory)));
+            page_bit(kWorkPageHistory) |
+            page_bit(kWorkPageAiImage)));
     assert(work_page_mask_for_offline_mode(local_pages |
                                            page_bit(kWorkPageWeatherClock)) ==
            local_pages);
@@ -276,6 +284,7 @@ int main()
         kWorkPageGallery,
         kWorkPageWeatherClock,
         kWorkPageAggregateClock,
+        kWorkPageAiImage,
     };
     work_page_order_replace(xiaozhi_first, sizeof(xiaozhi_first));
     uint8_t normalized[kWorkPageCount] = {};
@@ -318,6 +327,7 @@ int main()
         kWorkPageHistory,
         kWorkPageXiaozhiAI,
         kWorkPageAggregateClock,
+        kWorkPageAiImage,
     };
     const uint8_t alternate_order[kWorkPageCount] = {
         kWorkPageHistory,
@@ -328,6 +338,7 @@ int main()
         kWorkPageWeatherClock,
         kWorkPageXiaozhiAI,
         kWorkPageAggregateClock,
+        kWorkPageAiImage,
     };
     work_page_enabled_mask_store(all_pages);
     std::atomic<bool> writer_done{false};

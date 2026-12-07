@@ -51,6 +51,7 @@ idf_component_register(
         "ui/ui_history_format.cpp"
         "ui/ui_history_window.cpp"
         "ui/ui_gallery.cpp"
+        "ui/ui_ai_image.cpp"
         "ui/ui_gallery_selection.cpp"
         "ui/ui_gallery_rotation_state.cpp"
         "ui/ui_flip_clock.cpp"
@@ -186,6 +187,9 @@ idf_component_register(
         "alarm/alarm_services.cpp"
         "pomodoro/pomodoro_runtime_state.cpp"
         "pomodoro/pomodoro_services.cpp"
+        "ai_image/ai_image_fetch.cpp"
+        "ai_image/ai_image_services.cpp"
+        "ai_image/ai_image_state.cpp"
         "xiaozhi/xiaozhi_activation_client.cpp"
         "xiaozhi/xiaozhi_activation_flow.cpp"
         "xiaozhi/xiaozhi_activation_storage.cpp"
@@ -232,6 +236,7 @@ idf_component_register(
         "input"
         "storage"
         "assets"
+        "ai_image"
     REQUIRES
         app_bsp
         port_bsp
@@ -249,6 +254,7 @@ idf_component_register(
         esp_timer
         esp_pm
         esp_adc
+        esp_rom
         esp_driver_gpio
         json
         mbedtls

@@ -2,7 +2,7 @@
 
 This document is for future AI agents or developers taking over `host_web/`.
 
-Current maintenance baseline: firmware v1.6.16, Host Web v1.0.12 and cache v86.
+Current maintenance baseline: firmware v1.6.16, Host Web v1.0.13 and cache v87.
 Read version fields rather than relying on historical paragraphs below. The
 current private checkout also has a Chinese maintenance entry at repository-root
 MAINTENANCE_START_HERE.md; that internal handoff is not part of the public export.
@@ -83,6 +83,14 @@ srcdoc. Never interpolate user input into that document.
 The aggregate weather selector maps scene values 20-24 to cloudy, clear, rain,
 snow and fog. The fog option must pass the fog theme to the shared firmware
 renderer; keep the four-language label in locales/static.js in sync.
+
+Simulator scene values 0-8 select the nine work pages in firmware order:
+weather clock, gallery, weather board, flip clock, calendar, history, Xiaozhi
+AI, aggregate clock and the AI image page (value 8, firmware page id 8). Value
+9 opens settings and 10-16 map to info, network diagnostics, OTA, setup,
+weather alert, low battery and boot. The AI image page shows a demo gradient
+rendered through the firmware letterbox + Bayer dither contract; the device
+fills it at runtime from the Xiaozhi MCP self.screen.show_image tool.
 
 Pages requires generated artifacts with matching hashes; missing/corrupt files
 fail the build. `test_simulator_artifacts.mjs`, `test_pages_site.mjs`, native
@@ -216,7 +224,7 @@ The current six tabs are 固件烧录, 资源制作, 资源写入, 串口日志,
 - `资源写入`: Selects a Web Serial device, reads the ESP-IDF partition table from `0x8000`, verifies `assets` as `data / subtype 0x40`, then writes generated `custom_assets.bin` to the actual `assets` address from the device partition table.
 - `固件烧录`: Default online merged installation, only at `0x0`, after identity/capacity checks and data-overwrite confirmation. Retained App helpers require dynamically discovered partitions and are not exposed as a user workflow.
 - `串口日志`: Auxiliary serial log and manual command console.
-- `界面预览`: Interactive shared LVGL/SDL WebAssembly simulation of the eight pages; static snapshots remain regression/public-preview assets.
+- `界面预览`: Interactive shared LVGL/SDL WebAssembly simulation of the nine pages; static snapshots remain regression/public-preview assets.
 - `快捷配置`: Local generation of the current dual-Wi-Fi/weather-source/offline provisioning URL. Optional WCA1 fallback fields remain separate resource-package inputs, not this provisioning workflow.
 
 Do not add duplicate provisioning services, default AP/IP panels, device info

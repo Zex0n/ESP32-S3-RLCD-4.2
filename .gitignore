@@ -5,6 +5,8 @@ RLCD_CLOCK/managed_components/
 # Python
 __pycache__/
 *.pyc
+.env
+mcp_server/.venv/
 
 # Локальные настройки редакторов
 .vscode/

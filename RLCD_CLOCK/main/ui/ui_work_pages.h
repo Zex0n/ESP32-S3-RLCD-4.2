@@ -11,3 +11,5 @@ bool update_calendar_page(const struct tm &local);
 void build_calendar_page();
 bool update_weather_board_page(const struct tm &local);
 void build_weather_board_page();
+bool update_ai_image_page();
+void build_ai_image_page();

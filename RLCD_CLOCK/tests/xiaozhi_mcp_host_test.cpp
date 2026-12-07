@@ -32,6 +32,8 @@ int s_pomodoro_call_count = 0;
 XiaozhiMcpPomodoroRequest s_last_pomodoro_request = {};
 int s_weather_city_call_count = 0;
 XiaozhiMcpWeatherCityRequest s_last_weather_city_request = {};
+int s_show_image_call_count = 0;
+XiaozhiMcpShowImageRequest s_last_show_image_request = {};
 
 [[noreturn]] void fail(const char *message)
 {
@@ -258,6 +260,7 @@ void test_default_tool_whitelist()
     expect(!tools_contains(tools, "self.timer.set_countdown"), "unregistered countdown tool was exposed");
     expect(!tools_contains(tools, "self.pomodoro.control"), "unregistered pomodoro tool was exposed");
     expect(!tools_contains(tools, "self.weather.set_city"), "unregistered weather city tool was exposed");
+    expect(!tools_contains(tools, "self.screen.show_image"), "unregistered show image tool was exposed");
     expect(!tools_contains(tools, "self.screen.set_page"), "page switch tool must not be exposed");
     expect(!tools_contains(tools, "self.chime.set_enabled"), "chime tool must not be exposed");
     expect(!tools_contains(tools, "self.offline_mode.set_enabled"), "offline tool must not be exposed");
@@ -364,6 +367,16 @@ bool weather_city_handler(const XiaozhiMcpWeatherCityRequest &request,
     return true;
 }
 
+bool show_image_handler(const XiaozhiMcpShowImageRequest &request,
+                        char *result,
+                        size_t result_len)
+{
+    ++s_show_image_call_count;
+    s_last_show_image_request = request;
+    std::snprintf(result, result_len, "image loading");
+    return true;
+}
+
 void test_reserved_handlers()
 {
     xiaozhi_mcp_register_alarm_handler(alarm_handler);
@@ -371,9 +384,10 @@ void test_reserved_handlers()
     xiaozhi_mcp_register_countdown_handler(countdown_handler);
     xiaozhi_mcp_register_pomodoro_handler(pomodoro_handler);
     xiaozhi_mcp_register_weather_city_handler(weather_city_handler);
+    xiaozhi_mcp_register_show_image_handler(show_image_handler);
     JsonOwner root = list_tools();
     const cJSON *tools = tools_from_response(root.value);
-    expect(cJSON_GetArraySize(tools) == 7, "registered MCP tools were not published");
+    expect(cJSON_GetArraySize(tools) == 8, "registered MCP tools were not published");
     expect_tool_name_at(tools, 0, "self.get_device_status");
     expect_tool_name_at(tools, 1, "self.audio_speaker.set_volume");
     expect_tool_name_at(tools, 2, "self.alarm.set");
@@ -381,11 +395,13 @@ void test_reserved_handlers()
     expect_tool_name_at(tools, 4, "self.timer.set_countdown");
     expect_tool_name_at(tools, 5, "self.pomodoro.control");
     expect_tool_name_at(tools, 6, "self.weather.set_city");
+    expect_tool_name_at(tools, 7, "self.screen.show_image");
     expect(tools_contains(tools, "self.alarm.set"), "registered alarm tool missing");
     expect(tools_contains(tools, "self.alarm.disable"), "registered alarm disable tool missing");
     expect(tools_contains(tools, "self.timer.set_countdown"), "registered countdown tool missing");
     expect(tools_contains(tools, "self.pomodoro.control"), "registered pomodoro tool missing");
     expect(tools_contains(tools, "self.weather.set_city"), "registered weather city tool missing");
+    expect(tools_contains(tools, "self.screen.show_image"), "registered show image tool missing");
     expect_tool_description_contains(tools,
                                      "self.timer.set_countdown",
                                      "self.pomodoro.control");
@@ -535,11 +551,37 @@ void test_reserved_handlers()
            "empty weather city did not fail");
     expect(s_weather_city_call_count == 1, "invalid weather city reached handler");
 
+    root = list_tools();
+    tools = tools_from_response(root.value);
+    const cJSON *show_image_tool = tool_by_name(tools, "self.screen.show_image");
+    const cJSON *show_image_schema = show_image_tool
+                                         ? cJSON_GetObjectItem(show_image_tool, "inputSchema")
+                                         : nullptr;
+    const cJSON *show_image_required = cJSON_IsObject(show_image_schema)
+                                           ? cJSON_GetObjectItem(show_image_schema, "required")
+                                           : nullptr;
+    expect(cJSON_IsArray(show_image_required) &&
+               string_array_contains(show_image_required, "url"),
+           "show image schema must require url");
+    root = send_request(
+        "{\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"name\":\"self.screen.show_image\",\"arguments\":{\"url\":\"https://example.com/cat.jpg\"}},\"id\":18}");
+    expect(cJSON_IsObject(cJSON_GetObjectItem(response_payload(root.value), "result")),
+           "show image handler call failed");
+    expect(s_show_image_call_count == 1 &&
+               std::strcmp(s_last_show_image_request.url, "https://example.com/cat.jpg") == 0,
+           "show image request mismatch");
+    root = send_request(
+        "{\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"name\":\"self.screen.show_image\",\"arguments\":{\"url\":\"\"}},\"id\":19}");
+    expect(cJSON_IsObject(cJSON_GetObjectItem(response_payload(root.value), "error")),
+           "empty image url did not fail");
+    expect(s_show_image_call_count == 1, "invalid image url reached handler");
+
     xiaozhi_mcp_register_alarm_handler(nullptr);
     xiaozhi_mcp_register_alarm_disable_handler(nullptr);
     xiaozhi_mcp_register_countdown_handler(nullptr);
     xiaozhi_mcp_register_pomodoro_handler(nullptr);
     xiaozhi_mcp_register_weather_city_handler(nullptr);
+    xiaozhi_mcp_register_show_image_handler(nullptr);
 }
 } // namespace
 

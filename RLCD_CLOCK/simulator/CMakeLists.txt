@@ -50,6 +50,7 @@ add_executable(weather_clock_sdl
     "sdl_preview_flip_cards.cpp"
     "sdl_preview_flip_clock.cpp"
     "sdl_preview_gallery.cpp"
+    "sdl_preview_ai_image.cpp"
     "sdl_preview_history.cpp"
     "sdl_preview_progress.cpp"
     "sdl_preview_settings.cpp"
@@ -72,6 +73,7 @@ add_executable(weather_clock_sdl
 target_include_directories(weather_clock_sdl PRIVATE
     "${CMAKE_CURRENT_LIST_DIR}"
     "../main"
+    "../main/ai_image"
     "../main/assets"
     "../main/ui"
     "../main/network"

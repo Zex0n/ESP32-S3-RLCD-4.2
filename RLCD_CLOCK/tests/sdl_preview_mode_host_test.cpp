@@ -21,6 +21,9 @@ int main()
     assert(sdl_preview_mode::selection_for("calendar").calendar);
     assert(sdl_preview_mode::selection_for("weather_board").weather_board);
     assert(sdl_preview_mode::selection_for("info").info);
+    assert(sdl_preview_mode::selection_for("ai_image").ai_image);
+    assert(sdl_preview_mode::selection_for("ai_image").alternate_work_page());
+    assert(!sdl_preview_mode::selection_for("ai_image_extra").alternate_work_page());
     assert(!sdl_preview_mode::selection_for("history_extra").alternate_work_page());
 
     assert(sdl_preview_mode::is_settings("settings"));

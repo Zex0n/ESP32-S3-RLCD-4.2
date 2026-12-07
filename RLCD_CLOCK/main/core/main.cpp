@@ -7,6 +7,7 @@
 #include "app_metadata.h"
 #include "app_task_readiness.h"
 #include "app_task_startup.h"
+#include "ai_image_services_internal.h"
 #include "lvgl_bsp.h"
 #include "alarm_services_internal.h"
 #include "battery_runtime_state_internal.h"
@@ -79,6 +80,7 @@
 #define MAIN_SETTINGS_FEEDBACK_STATE_INIT_FAILED_LOG_FORMAT "settings feedback state initialization failed"
 #define MAIN_WORK_PAGE_CATALOG_INIT_FAILED_LOG_FORMAT "work page catalog initialization failed"
 #define MAIN_POMODORO_STATE_INIT_FAILED_LOG_FORMAT "pomodoro runtime state initialization failed"
+#define MAIN_AI_IMAGE_STATE_INIT_FAILED_LOG_FORMAT "ai image state initialization failed"
 #define MAIN_ALARM_STATE_INIT_FAILED_LOG_FORMAT "alarm runtime state initialization failed"
 #define MAIN_INVALID_BOOT_TASK_LOG_FORMAT "%s: invalid boot task request"
 #define MAIN_BOOT_TASK_CREATE_FAILED_LOG_FORMAT "%s"
@@ -141,6 +143,7 @@ constexpr AppInitializerSpec kFeatureRuntimeInitializers[] = {
     {alarm_services_init, MAIN_ALARM_STATE_INIT_FAILED_LOG_FORMAT},
     {pomodoro_services_init, MAIN_POMODORO_STATE_INIT_FAILED_LOG_FORMAT},
     {weather_city_mcp_init, MAIN_WEATHER_CITY_MCP_STATE_INIT_FAILED_LOG_FORMAT},
+    {ai_image_services_init, MAIN_AI_IMAGE_STATE_INIT_FAILED_LOG_FORMAT},
 };
 
 template <size_t Count>

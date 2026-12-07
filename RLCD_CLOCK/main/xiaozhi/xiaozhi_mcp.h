@@ -26,6 +26,10 @@ struct XiaozhiMcpWeatherCityRequest {
     char city[64];
 };
 
+struct XiaozhiMcpShowImageRequest {
+    char url[256];
+};
+
 enum XiaozhiMcpPomodoroAction {
     kXiaozhiMcpPomodoroStart = 0,
     kXiaozhiMcpPomodoroCancel,
@@ -48,6 +52,9 @@ using XiaozhiMcpCountdownHandler = bool (*)(const XiaozhiMcpCountdownRequest &re
 using XiaozhiMcpWeatherCityHandler = bool (*)(const XiaozhiMcpWeatherCityRequest &request,
                                               char *result,
                                               size_t result_len);
+using XiaozhiMcpShowImageHandler = bool (*)(const XiaozhiMcpShowImageRequest &request,
+                                            char *result,
+                                            size_t result_len);
 using XiaozhiMcpPomodoroHandler = bool (*)(const XiaozhiMcpPomodoroRequest &request,
                                            char *result,
                                            size_t result_len);
@@ -68,3 +75,4 @@ void xiaozhi_mcp_register_alarm_disable_handler(XiaozhiMcpAlarmDisableHandler ha
 void xiaozhi_mcp_register_countdown_handler(XiaozhiMcpCountdownHandler handler);
 void xiaozhi_mcp_register_pomodoro_handler(XiaozhiMcpPomodoroHandler handler);
 void xiaozhi_mcp_register_weather_city_handler(XiaozhiMcpWeatherCityHandler handler);
+void xiaozhi_mcp_register_show_image_handler(XiaozhiMcpShowImageHandler handler);

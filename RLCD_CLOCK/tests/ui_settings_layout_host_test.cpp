@@ -7,10 +7,10 @@ int main()
 {
     using namespace ui_settings_layout;
 
-    static_assert(kSettingsListRowCount == 8,
+    static_assert(kSettingsListRowCount == 9,
                   "settings list must cover every secondary slot");
-    static_assert(kSettingsGridCapacity == 8,
-                  "settings compact grid must remain four rows by two columns");
+    static_assert(kSettingsGridCapacity == 10,
+                  "settings compact grid must remain five rows by two columns");
 
     assert(kSettingsPrimaryX == 12);
     assert(kSettingsPrimaryW == 112);
@@ -23,10 +23,10 @@ int main()
 
     const GridCell first = settings_grid_cell(0);
     const GridCell second = settings_grid_cell(1);
-    const GridCell final = settings_grid_cell(7);
+    const GridCell ninth = settings_grid_cell(8);
     assert(first.x == 150 && first.y == 66);
     assert(second.x == 267 && second.y == 66);
-    assert(final.x == 267 && final.y == 183);
+    assert(ninth.x == 150 && ninth.y == 222);
 
     assert(!settings_grid_index_valid(-1));
     assert(!settings_grid_index_valid(kSettingsGridCapacity));

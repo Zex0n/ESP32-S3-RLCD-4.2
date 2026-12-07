@@ -13,6 +13,7 @@
 #endif
 
 #include "lvgl.h"
+#include "sdl_preview_ai_image.h"
 #include "sdl_preview_backend.h"
 #include "sdl_preview_boot.h"
 #include "sdl_preview_calendar.h"
@@ -218,6 +219,16 @@ static void build_aggregate_clock_preview_ui()
     }
 }
 
+static void build_ai_image_preview_ui()
+{
+    lv_obj_t *screen = lv_scr_act();
+    lv_obj_clean(screen);
+    lv_obj_set_style_bg_color(screen, lv_color_white(), LV_PART_MAIN);
+    lv_obj_clear_flag(screen, LV_OBJ_FLAG_SCROLLABLE);
+
+    build_ai_image_preview_body(screen);
+}
+
 static void build_xiaozhi_preview_ui(const char *preview_mode, const XiaozhiPreviewMode *override_mode = nullptr)
 {
     lv_obj_t *screen = lv_scr_act();
@@ -334,6 +345,8 @@ static sdl_preview_mode::Selection build_selected_preview(const char *preview_mo
         build_gallery_preview_ui();
     } else if (selection.aggregate_clock) {
         build_aggregate_clock_preview_ui();
+    } else if (selection.ai_image) {
+        build_ai_image_preview_ui();
     } else if (selection.flip_clock) {
         build_flip_clock_preview_ui();
     } else if (selection.xiaozhi) {
@@ -426,7 +439,7 @@ static void run_interactive_preview()
 static WebDemoState g_demo;
 static double g_demo_now = 0;
 static time_t g_demo_second = -1;
-static const char *kDemoModes[] = {"main","gallery","weather_board","flip_clock","calendar","history","xiaozhi","aggregate_clock"};
+static const char *kDemoModes[] = {"main","gallery","weather_board","flip_clock","calendar","history","xiaozhi","aggregate_clock","ai_image"};
 
 static void render_web_demo()
 {
@@ -524,12 +537,12 @@ EMSCRIPTEN_KEEPALIVE void demo_key(int key, int held) {
 }
 EMSCRIPTEN_KEEPALIVE void demo_reset() {g_demo.reset(g_demo_now);render_web_demo();}
 EMSCRIPTEN_KEEPALIVE void demo_scene(int scene) {
-    if(scene>=0&&scene<8){if(g_demo.enabled&(1<<scene)){g_demo.work(g_demo_now);g_demo.page=scene;}}
-    else if(scene==8)g_demo.settings(g_demo_now);
-    else if(scene>=9&&scene<=15){
+    if(scene>=0&&scene<9){if(g_demo.enabled&(1<<scene)){g_demo.work(g_demo_now);g_demo.page=scene;}}
+    else if(scene==9)g_demo.settings(g_demo_now);
+    else if(scene>=10&&scene<=16){
         const WebDemoState::Scene scenes[]={WebDemoState::Info,WebDemoState::Diagnostics,WebDemoState::Ota,WebDemoState::Setup,WebDemoState::Alert,WebDemoState::Low,WebDemoState::Boot};
-        g_demo.work(g_demo_now);g_demo.scene=scenes[scene-9];
-        if(scene==10)g_demo.start_operation("正在网络检测...",g_demo_now,3000);
+        g_demo.work(g_demo_now);g_demo.scene=scenes[scene-10];
+        if(scene==11)g_demo.start_operation("正在网络检测...",g_demo_now,3000);
     } else if (scene >= 20 && scene <= 24) {
         g_demo.work(g_demo_now);
         g_demo.page = 7;

@@ -19,9 +19,9 @@ int main() {
     s.reset(2000);s.settings(2001);s.advance(32002);assert(s.scene==WebDemoState::Work);
     s.settings(40000);s.primary=3;s.secondary=true;s.selection=2;
     s.press(0,false,40001);assert(s.confirming);
-    s.press(0,false,40002);assert(s.scene==WebDemoState::Work&&s.enabled==255);
+    s.press(0,false,40002);assert(s.scene==WebDemoState::Work&&s.enabled==511);
     s.scene=WebDemoState::Diagnostics;s.start_operation("test",50000,3000);
     s.advance(53000);assert(!s.pending&&s.progress==100);
-    for(int i=0;i<10000;++i){s.press(i%2,false,54000+i);assert(s.page>=0&&s.page<8);assert(s.enabled!=0);assert(s.ordered_page(0)!=6);}
+    for(int i=0;i<10000;++i){s.press(i%2,false,54000+i);assert(s.page>=0&&s.page<kWorkPageCount);assert(s.enabled!=0);assert(s.ordered_page(0)!=6);}
     std::cout<<"Web demo navigation and state tests passed\n";
 }

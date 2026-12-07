@@ -46,6 +46,9 @@ bool update_visible_work_page_body(const struct tm &local,
     if (state.xiaozhi) {
         changed |= update_xiaozhi_page(local);
     }
+    if (state.ai_image) {
+        changed |= update_ai_image_page();
+    }
     return changed;
 }
 

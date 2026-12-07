@@ -13,6 +13,7 @@ const char kDisableAlarmTool[] = "self.alarm.disable";
 const char kSetCountdownTool[] = "self.timer.set_countdown";
 const char kPomodoroControlTool[] = "self.pomodoro.control";
 const char kSetWeatherCityTool[] = "self.weather.set_city";
+const char kShowImageTool[] = "self.screen.show_image";
 
 namespace {
 constexpr const char *kMcpProtocolVersion = "2024-11-05";
@@ -45,6 +46,8 @@ constexpr const char *kPomodoroControlDescription =
     "Do not use alarm tools for focus or Pomodoro requests, and do not use this tool for ordinary reminders.";
 constexpr const char *kSetWeatherCityDescription =
     "Set the QWeather location from the user's spoken city name. Pass the city exactly as spoken, including an optional Chinese 市 suffix; the device normalizes and validates a manual city with QWeather before saving. To restore IP-based automatic location, call this same tool with city=自动. Never claim the location changed unless the tool returned success.";
+constexpr const char *kShowImageDescription =
+    "Show a single image on the device screen from an http or https URL. The device downloads the image by itself, decodes JPEG or PNG and displays it full screen; the download starts in the background, so the tool returns before the image appears. The image is kept in RAM only and is lost on reboot.";
 constexpr int kHoursPerDay = 24;
 constexpr int kMinutesPerHour = 60;
 constexpr uint32_t kMaxCountdownSeconds = 7U * 24U * 60U * 60U;
@@ -266,6 +269,16 @@ cJSON *create_weather_city_tool()
     return create_tool(kSetWeatherCityTool, kSetWeatherCityDescription, schema);
 }
 
+cJSON *create_show_image_tool()
+{
+    cJSON *schema = create_object_schema();
+    if (!schema || !add_required_string(schema, "url")) {
+        cJSON_Delete(schema);
+        return nullptr;
+    }
+    return create_tool(kShowImageTool, kShowImageDescription, schema);
+}
+
 bool add_tool_if_present(cJSON *tools, cJSON *tool)
 {
     return add_owned_item_to_array(tools, tool);
@@ -276,7 +289,8 @@ cJSON *create_tools_list_result(bool alarm_enabled,
                                 bool alarm_disable_enabled,
                                 bool countdown_enabled,
                                 bool pomodoro_enabled,
-                                bool weather_city_enabled)
+                                bool weather_city_enabled,
+                                bool show_image_enabled)
 {
     cJSON *result = cJSON_CreateObject();
     if (!result) {
@@ -302,7 +316,8 @@ cJSON *create_tools_list_result(bool alarm_enabled,
                                                  create_object_schema()))) ||
         (countdown_enabled && !add_tool_if_present(tools, create_countdown_tool())) ||
         (pomodoro_enabled && !add_tool_if_present(tools, create_pomodoro_tool())) ||
-        (weather_city_enabled && !add_tool_if_present(tools, create_weather_city_tool()))) {
+        (weather_city_enabled && !add_tool_if_present(tools, create_weather_city_tool())) ||
+        (show_image_enabled && !add_tool_if_present(tools, create_show_image_tool()))) {
         cJSON_Delete(tools);
         cJSON_Delete(result);
         return nullptr;

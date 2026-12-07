@@ -78,6 +78,9 @@ lv_obj_t *build_work_page_root(int page)
     case kWorkPageAggregateClock:
         build_aggregate_clock_page();
         break;
+    case kWorkPageAiImage:
+        build_ai_image_page();
+        break;
     default:
         return work_page_root(kFallbackWorkPage);
     }

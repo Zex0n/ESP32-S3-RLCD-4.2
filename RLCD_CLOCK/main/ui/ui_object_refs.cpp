@@ -2,6 +2,7 @@
 #include "ui_object_refs.h"
 #include "ui_aggregate_clock.h"
 
+#include "ui_ai_image.h"
 #include "ui_aux_pages.h"
 #include "ui_battery.h"
 #include "ui_settings_page.h"
@@ -53,6 +54,7 @@ void clear_clock_object_refs()
     clear_flip_clock_object_refs();
     clear_xiaozhi_page_object_refs();
     clear_aggregate_clock_refs();
+    clear_ai_image_object_refs();
     clear_work_page_day_progress_refs();
     clear_work_page_battery_refs();
     clear_history_object_refs();

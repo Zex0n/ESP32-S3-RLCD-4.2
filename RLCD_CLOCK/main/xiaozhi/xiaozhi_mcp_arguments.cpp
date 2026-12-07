@@ -160,4 +160,20 @@ bool parse_weather_city(const cJSON *arguments, XiaozhiMcpWeatherCityRequest *re
     *request = parsed;
     return true;
 }
+bool parse_show_image(const cJSON *arguments, XiaozhiMcpShowImageRequest *request)
+{
+    if (!request || !arguments || !cJSON_IsObject(arguments)) {
+        return false;
+    }
+    const cJSON *url = cJSON_GetObjectItem(arguments, "url");
+    if (!url || !cJSON_IsString(url) || !url->valuestring || url->valuestring[0] == '\0' ||
+        std::strlen(url->valuestring) >= sizeof(request->url)) {
+        return false;
+    }
+    XiaozhiMcpShowImageRequest parsed = {};
+    const size_t url_len = std::strlen(url->valuestring);
+    std::memcpy(parsed.url, url->valuestring, url_len + 1);
+    *request = parsed;
+    return true;
+}
 } // namespace xiaozhi_mcp_arguments

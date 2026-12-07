@@ -74,5 +74,10 @@ esp_err_t write_changed_nvs_u8(nvs_handle_t nvs,
                                const char *key,
                                uint8_t value,
                                bool *changed);
+esp_err_t write_changed_nvs_u16(nvs_handle_t nvs,
+                                esp_err_t err,
+                                const char *key,
+                                uint16_t value,
+                                bool *changed);
 
 } // namespace network_config_nvs

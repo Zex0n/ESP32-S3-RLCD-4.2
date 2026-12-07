@@ -212,4 +212,30 @@ esp_err_t write_changed_nvs_u8(nvs_handle_t nvs,
     return write_err;
 }
 
+esp_err_t write_changed_nvs_u16(nvs_handle_t nvs,
+                                esp_err_t err,
+                                const char *key,
+                                uint16_t value,
+                                bool *changed)
+{
+    if (changed) {
+        *changed = false;
+    }
+    if (err != ESP_OK) {
+        return err;
+    }
+    if (!key) {
+        return ESP_ERR_INVALID_ARG;
+    }
+    uint16_t stored = 0;
+    if (nvs_get_u16(nvs, key, &stored) == ESP_OK && stored == value) {
+        return ESP_OK;
+    }
+    esp_err_t write_err = nvs_set_u16(nvs, key, value);
+    if (write_err == ESP_OK && changed) {
+        *changed = true;
+    }
+    return write_err;
+}
+
 } // namespace network_config_nvs

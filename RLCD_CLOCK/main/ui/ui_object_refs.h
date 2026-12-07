@@ -8,3 +8,4 @@ void clear_work_status_label_refs();
 void clear_gallery_object_refs();
 void clear_calendar_object_refs();
 void clear_history_object_refs();
+void clear_ai_image_object_refs();

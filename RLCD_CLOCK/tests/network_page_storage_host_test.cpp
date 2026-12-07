@@ -10,10 +10,12 @@
 namespace {
 uint8_t g_saved_order[kWorkPageCount] = {};
 bool g_have_saved_order = false;
-uint8_t g_v5_order[7] = {2,0,1,3,4,5,6};
+uint8_t g_v5_order[network_page_storage::kLegacyV5WorkPageCount] = {2,0,1,3,4,5,6};
 bool g_have_v5 = false;
 bool g_have_v6_mask = false;
 uint8_t g_v6_mask = 0;
+bool g_have_v7_mask = false;
+uint16_t g_v7_mask = 0;
 uint8_t g_legacy_order[network_page_storage::kLegacyV4WorkPageCount] = {};
 bool g_have_legacy_order = false;
 esp_err_t g_set_blob_result = ESP_OK;
@@ -26,6 +28,8 @@ void reset_store()
     g_have_saved_order = false;
     g_have_v5 = false;
     g_have_v6_mask = false;
+    g_have_v7_mask = false;
+    g_v7_mask = 0;
     memset(g_legacy_order, 0, sizeof(g_legacy_order));
     g_have_legacy_order = false;
     g_set_blob_result = ESP_OK;
@@ -34,9 +38,17 @@ void reset_store()
 }
 } // namespace
 
-uint8_t normalize_work_page_enabled_mask(uint8_t page_mask)
+uint16_t normalize_work_page_enabled_mask(uint16_t page_mask)
 {
     return page_mask;
+}
+
+esp_err_t nvs_get_u16(nvs_handle_t, const char *key, uint16_t *out)
+{
+    if (g_have_v7_mask && strcmp(key, network_page_storage::kPageMaskV7Key)==0) {
+        *out=g_v7_mask; return ESP_OK;
+    }
+    return ESP_ERR_NVS_NOT_FOUND;
 }
 
 esp_err_t nvs_get_u8(nvs_handle_t, const char *key, uint8_t *out)
@@ -60,7 +72,7 @@ esp_err_t nvs_get_blob(nvs_handle_t, const char *key, void *out, size_t *len)
         if (*len<sizeof(g_v5_order)) return ESP_FAIL;
         memcpy(out,g_v5_order,sizeof(g_v5_order)); *len=sizeof(g_v5_order); return ESP_OK;
     }
-    if (strcmp(key, network_page_storage::kPageOrderV6Key) == 0) {
+    if (strcmp(key, network_page_storage::kPageOrderV7Key) == 0) {
         if (!g_have_saved_order) {
             return ESP_ERR_NVS_NOT_FOUND;
         }
@@ -92,7 +104,7 @@ esp_err_t nvs_set_blob(nvs_handle_t, const char *key, const void *value, size_t 
         return g_set_blob_result;
     }
     if (!key ||
-        strcmp(key, network_page_storage::kPageOrderV6Key) != 0 ||
+        strcmp(key, network_page_storage::kPageOrderV7Key) != 0 ||
         !value ||
         len != sizeof(g_saved_order)) {
         return ESP_ERR_INVALID_ARG;
@@ -105,7 +117,7 @@ esp_err_t nvs_set_blob(nvs_handle_t, const char *key, const void *value, size_t 
 int main()
 {
     constexpr nvs_handle_t kNvs = 1;
-    const uint8_t order[kWorkPageCount] = {0, 1, 2, 3, 4, 5, 6, 7};
+    const uint8_t order[kWorkPageCount] = {0, 1, 2, 3, 4, 5, 6, 7, 8};
 
     reset_store();
     bool changed = true;
@@ -138,7 +150,7 @@ int main()
     reset_store();
     memcpy(g_saved_order, order, sizeof(order));
     g_have_saved_order = true;
-    uint8_t changed_order[kWorkPageCount] = {1, 0, 2, 3, 4, 5, 6, 7};
+    uint8_t changed_order[kWorkPageCount] = {1, 0, 2, 3, 4, 5, 6, 7, 8};
     g_set_blob_result = ESP_FAIL;
     changed = true;
     assert(network_page_storage::write_work_page_order_nvs(
@@ -154,12 +166,14 @@ int main()
     assert(memcmp(g_saved_order, changed_order, sizeof(changed_order)) == 0);
     reset_store();
     g_have_v5=true;
-    assert(network_page_storage::read_saved_page_mask(kNvs)==0xb5);
-    uint8_t migrated[8]={};
+    assert(network_page_storage::read_saved_page_mask(kNvs)==0x1b5);
+    uint8_t migrated[kWorkPageCount]={};
     assert(network_page_storage::read_saved_page_order(kNvs,migrated,sizeof(migrated)));
-    assert(memcmp(migrated,g_v5_order,7)==0 && migrated[7]==7);
+    assert(memcmp(migrated,g_v5_order,sizeof(g_v5_order))==0 && migrated[7]==7 && migrated[8]==8);
     g_have_v6_mask=true; g_v6_mask=0x35;
-    assert(network_page_storage::read_saved_page_mask(kNvs)==0x35);
+    assert(network_page_storage::read_saved_page_mask(kNvs)==0x135);
+    g_have_v7_mask=true; g_v7_mask=0x12f;
+    assert(network_page_storage::read_saved_page_mask(kNvs)==0x12f);
     assert(network_page_storage::write_work_page_order_nvs(kNvs,ESP_OK,migrated,sizeof(migrated),&changed)==ESP_OK);
     assert(changed);
     assert(network_page_storage::write_work_page_order_nvs(kNvs,ESP_OK,migrated,sizeof(migrated),&changed)==ESP_OK);

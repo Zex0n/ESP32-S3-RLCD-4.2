@@ -112,7 +112,7 @@ int main()
     });
     expect_builder_releases_every_failed_allocation([]() {
         return xiaozhi_mcp_schema::create_tools_list_result(
-            true, true, true, true, true);
+            true, true, true, true, true, true);
     });
 
     cJSON_InitHooks(nullptr);
